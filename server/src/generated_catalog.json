@@ -1,0 +1,6062 @@
+{
+	"challenges": {
+		"const_01_bamboo_span": {
+			"anchors": [
+				{
+					"id": "anchor_l_base",
+					"label": "Left Pier",
+					"pos": [
+						-4.7,
+						1.2
+					]
+				},
+				{
+					"id": "anchor_r_base",
+					"label": "Right Pier",
+					"pos": [
+						4.7,
+						0.7
+					]
+				},
+				{
+					"id": "anchor_l_top",
+					"label": "Left Pylon",
+					"pos": [
+						-4.7,
+						4.4
+					]
+				},
+				{
+					"id": "anchor_r_top",
+					"label": "Right Pylon",
+					"pos": [
+						4.7,
+						4.4
+					]
+				}
+			],
+			"budget": 140,
+			"build_zones": [
+				{
+					"h": 6.0,
+					"w": 11.5,
+					"x": 0.0,
+					"y": 2.4
+				}
+			],
+			"category": "construction",
+			"demo_blueprint": {},
+			"demo_caption": "Build a sturdy bridge across the 7m gorge so the heavy mango crate rolls safely across!",
+			"description": "Build a sturdy bridge across the 7m gorge so the heavy mango crate rolls safely across!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Triangulate bamboo trusses or suspend planks from the bridge pylons using rope.",
+			"id": "const_01_bamboo_span",
+			"index": 13,
+			"inventory": {
+				"bamboo_stick": 10,
+				"hinge": 4,
+				"rope": 6,
+				"wooden_plank": 6
+			},
+			"par_cost": 84,
+			"par_time_s": 12.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "cart_1",
+					"kind": "heavy_crate",
+					"mass": 2.4,
+					"pos": [
+						-8.2,
+						2.4
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 2781,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.8,
+						1.6
+					],
+					"required_count": 1,
+					"size": [
+						3.0,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						-7.6,
+						1.0
+					],
+					"rot_deg": -8.0,
+					"size": [
+						6.2,
+						1.2
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						7.6,
+						0.2
+					],
+					"rot_deg": 0.0,
+					"size": [
+						6.2,
+						1.2
+					]
+				}
+			],
+			"theme": "village_ghat",
+			"time_limit_s": 28.0,
+			"title": "Ghat Bamboo Bridge",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "bridge_cross",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"const_02_slope_climber": {
+			"anchors": [],
+			"budget": 125,
+			"build_zones": [
+				{
+					"h": 4.2,
+					"w": 5.0,
+					"x": -6.5,
+					"y": 1.8
+				}
+			],
+			"category": "construction",
+			"demo_blueprint": {},
+			"demo_caption": "Construct a self-powered climbing vehicle to conquer the 28-degree rooftop slope!",
+			"description": "Construct a self-powered climbing vehicle to conquer the 28-degree rooftop slope!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Use high-grip bicycle wheels, a strong motor, and a rubber chappal tail-stop to prevent flip-overs.",
+			"id": "const_02_slope_climber",
+			"index": 14,
+			"inventory": {
+				"bamboo_stick": 6,
+				"bicycle_wheel": 4,
+				"hinge": 2,
+				"old_fan": 2,
+				"slipper": 3,
+				"small_motor": 3,
+				"wooden_plank": 3
+			},
+			"par_cost": 76,
+			"par_time_s": 12.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "parcel_1",
+					"kind": "parcel",
+					"mass": 1.1,
+					"pos": [
+						-6.5,
+						1.3
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 2918,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.0,
+						5.4
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "terracotta",
+					"pos": [
+						-7.0,
+						-0.8
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.5,
+						1.0
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						0.0,
+						1.7
+					],
+					"rot_deg": 28.0,
+					"size": [
+						10.5,
+						0.9
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						6.8,
+						4.2
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.0,
+						1.0
+					]
+				}
+			],
+			"theme": "rooftop",
+			"time_limit_s": 28.0,
+			"title": "Terrace Ramp Climber",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"const_03_wind_tower": {
+			"anchors": [],
+			"budget": 135,
+			"build_zones": [
+				{
+					"h": 6.8,
+					"w": 11.0,
+					"x": 0.0,
+					"y": 3.2
+				}
+			],
+			"category": "construction",
+			"demo_blueprint": {},
+			"demo_caption": "Raise the beacon mango above the 5.2m roof marker and hold it steady through 5 seconds of monsoon gusts!",
+			"description": "Raise the beacon mango above the 5.2m roof marker and hold it steady through 5 seconds of monsoon gusts!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Wide braced legs and diagonal bamboo ties resist lateral wind toppling.",
+			"id": "const_03_wind_tower",
+			"index": 15,
+			"inventory": {
+				"balloon": 2,
+				"bamboo_stick": 12,
+				"bucket": 1,
+				"rope": 6,
+				"slipper": 4,
+				"wooden_plank": 5
+			},
+			"par_cost": 82,
+			"par_time_s": 9.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "beacon_1",
+					"kind": "mango",
+					"mass": 0.9,
+					"pos": [
+						0.0,
+						5.6
+					]
+				}
+			],
+			"rain_enabled": true,
+			"seed": 3055,
+			"targets": [
+				{
+					"hold_seconds": 4.5,
+					"id": "height_line",
+					"kind": "height_hold",
+					"min_y": 5.0,
+					"pos": [
+						0.0,
+						5.0
+					],
+					"size": [
+						12.0,
+						0.3
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "cobble",
+					"pos": [
+						0.0,
+						-0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						18.0,
+						1.0
+					]
+				}
+			],
+			"theme": "monsoon_lane",
+			"time_limit_s": 22.0,
+			"title": "Monsoon Watchtower",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "height_hold",
+			"wind_force": [
+				5.2,
+				0.0
+			],
+			"wind_gust": true
+		},
+		"const_04_floating_platform": {
+			"anchors": [],
+			"budget": 120,
+			"build_zones": [
+				{
+					"h": 4.5,
+					"w": 11.0,
+					"x": 0.0,
+					"y": 1.4
+				}
+			],
+			"category": "construction",
+			"demo_blueprint": {},
+			"demo_caption": "Build a floating platform that keeps BOTH heavy crates dry above water for 5 seconds!",
+			"description": "Build a floating platform that keeps BOTH heavy crates dry above water for 5 seconds!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Spread plastic bottles evenly beneath a wooden deck so the raft doesn't capsize.",
+			"id": "const_04_floating_platform",
+			"index": 16,
+			"inventory": {
+				"bamboo_stick": 8,
+				"bucket": 2,
+				"plastic_bottle": 8,
+				"rope": 4,
+				"wooden_plank": 4
+			},
+			"par_cost": 74,
+			"par_time_s": 8.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "crate_1",
+					"kind": "heavy_crate",
+					"mass": 1.6,
+					"pos": [
+						-1.2,
+						2.0
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "crate_2",
+					"kind": "heavy_crate",
+					"mass": 1.6,
+					"pos": [
+						1.2,
+						2.0
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 3192,
+			"targets": [
+				{
+					"hold_seconds": 4.5,
+					"id": "dry_hold",
+					"kind": "height_hold",
+					"min_y": -0.2,
+					"pos": [
+						0.0,
+						-0.2
+					],
+					"size": [
+						12.0,
+						0.3
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						-8.2,
+						0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						3.5,
+						1.5
+					]
+				},
+				{
+					"kind": "bed",
+					"pos": [
+						0.0,
+						-2.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						14.0,
+						1.0
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						8.2,
+						0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						3.5,
+						1.5
+					]
+				}
+			],
+			"theme": "village_ghat",
+			"time_limit_s": 22.0,
+			"title": "Steady Ghat Raft",
+			"unlocks_part": "",
+			"water_zones": [
+				{
+					"pos": [
+						0.0,
+						-0.9
+					],
+					"size": [
+						12.4,
+						2.4
+					]
+				}
+			],
+			"win_condition": "height_hold",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"const_05_suspension_rope": {
+			"anchors": [
+				{
+					"id": "anchor_l_top",
+					"label": "West Arch",
+					"pos": [
+						-5.0,
+						5.4
+					]
+				},
+				{
+					"id": "anchor_r_top",
+					"label": "East Arch",
+					"pos": [
+						5.0,
+						5.4
+					]
+				},
+				{
+					"id": "anchor_l_deck",
+					"label": "West Deck",
+					"pos": [
+						-5.2,
+						1.3
+					]
+				},
+				{
+					"id": "anchor_r_deck",
+					"label": "East Deck",
+					"pos": [
+						5.2,
+						1.0
+					]
+				}
+			],
+			"budget": 140,
+			"build_zones": [
+				{
+					"h": 6.5,
+					"w": 11.5,
+					"x": 0.0,
+					"y": 2.8
+				}
+			],
+			"category": "construction",
+			"demo_blueprint": {},
+			"demo_caption": "Span an 8.5m ravine without center pillars! Hang a rope-and-plank jhula bridge from the upper arch hooks.",
+			"description": "Span an 8.5m ravine without center pillars! Hang a rope-and-plank jhula bridge from the upper arch hooks.",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Connect ropes from the left & right arch anchors down to linked wooden deck planks.",
+			"id": "const_05_suspension_rope",
+			"index": 17,
+			"inventory": {
+				"bamboo_stick": 6,
+				"hinge": 4,
+				"rope": 10,
+				"wooden_plank": 5
+			},
+			"par_cost": 88,
+			"par_time_s": 12.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "parcel_1",
+					"kind": "heavy_crate",
+					"mass": 2.0,
+					"pos": [
+						-8.2,
+						2.3
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 3329,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						8.0,
+						1.9
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						-8.0,
+						1.0
+					],
+					"rot_deg": -6.0,
+					"size": [
+						5.5,
+						1.2
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						8.0,
+						0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.5,
+						1.2
+					]
+				}
+			],
+			"theme": "railway_arch",
+			"time_limit_s": 28.0,
+			"title": "Jhula Suspension Bridge",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "bridge_cross",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"const_06_cantilever_balcony": {
+			"anchors": [
+				{
+					"id": "anchor_chimney",
+					"label": "Chimney Pin",
+					"pos": [
+						-8.5,
+						4.6
+					]
+				}
+			],
+			"budget": 125,
+			"build_zones": [
+				{
+					"h": 6.0,
+					"w": 14.0,
+					"x": -1.5,
+					"y": 2.5
+				}
+			],
+			"category": "construction",
+			"demo_blueprint": {},
+			"demo_caption": "Anchor a cantilevered walkway off the left rooftop edge to carry the mango across without touching the right side first.",
+			"description": "Anchor a cantilevered walkway off the left rooftop edge to carry the mango across without touching the right side first.",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Use a heavy counterweight or rope tie-back to the rooftop chimney hook!",
+			"id": "const_06_cantilever_balcony",
+			"index": 18,
+			"inventory": {
+				"bamboo_stick": 8,
+				"bucket": 2,
+				"rope": 6,
+				"slipper": 2,
+				"wooden_plank": 5
+			},
+			"par_cost": 76,
+			"par_time_s": 12.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_1",
+					"kind": "mango",
+					"mass": 1.0,
+					"pos": [
+						-7.5,
+						2.6
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 3466,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						6.8,
+						1.8
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "terracotta",
+					"pos": [
+						-6.5,
+						1.2
+					],
+					"rot_deg": -4.0,
+					"size": [
+						7.0,
+						1.2
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						6.8,
+						0.4
+					],
+					"rot_deg": 0.0,
+					"size": [
+						4.6,
+						1.2
+					]
+				}
+			],
+			"theme": "rooftop",
+			"time_limit_s": 28.0,
+			"title": "Rooftop Overhang",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"const_07_arch_support": {
+			"anchors": [
+				{
+					"id": "anchor_l",
+					"label": "West Ledge",
+					"pos": [
+						-3.8,
+						0.6
+					]
+				},
+				{
+					"id": "anchor_r",
+					"label": "East Ledge",
+					"pos": [
+						3.8,
+						0.6
+					]
+				}
+			],
+			"budget": 105,
+			"build_zones": [
+				{
+					"h": 4.2,
+					"w": 9.0,
+					"x": 0.0,
+					"y": 2.2
+				}
+			],
+			"category": "construction",
+			"demo_blueprint": {},
+			"demo_caption": "Catch and hold the heavy parcel above the pit floor using a tight budget of bamboo and rope.",
+			"description": "Catch and hold the heavy parcel above the pit floor using a tight budget of bamboo and rope.",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "A classic A-frame truss directs load cleanly into the stone ledges.",
+			"id": "const_07_arch_support",
+			"index": 19,
+			"inventory": {
+				"bamboo_stick": 10,
+				"rope": 6,
+				"spring": 2,
+				"wooden_plank": 3
+			},
+			"par_cost": 68,
+			"par_time_s": 8.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "crate_1",
+					"kind": "heavy_crate",
+					"mass": 2.8,
+					"pos": [
+						0.0,
+						4.5
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 3603,
+			"targets": [
+				{
+					"hold_seconds": 4.0,
+					"id": "hold_1",
+					"kind": "height_hold",
+					"min_y": 0.6,
+					"pos": [
+						0.0,
+						0.6
+					],
+					"size": [
+						10.0,
+						0.3
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						-6.2,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.0,
+						1.4
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						6.2,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.0,
+						1.4
+					]
+				}
+			],
+			"theme": "railway_arch",
+			"time_limit_s": 20.0,
+			"title": "Masonry Arch Challenge",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "height_hold",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"const_08_tall_beacon": {
+			"anchors": [],
+			"budget": 100,
+			"build_zones": [
+				{
+					"h": 7.4,
+					"w": 9.0,
+					"x": 0.0,
+					"y": 3.4
+				}
+			],
+			"category": "construction",
+			"demo_blueprint": {},
+			"demo_caption": "Lift and hold the glowing mango trophy above y = 6.0m with a strict budget under mild table-fan breeze.",
+			"description": "Lift and hold the glowing mango trophy above y = 6.0m with a strict budget under mild table-fan breeze.",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Combine a slim braced tripod with one balloon or rope guy-wires!",
+			"id": "const_08_tall_beacon",
+			"index": 20,
+			"inventory": {
+				"balloon": 2,
+				"bamboo_stick": 10,
+				"cardboard_sheet": 2,
+				"rope": 6,
+				"wooden_plank": 2
+			},
+			"par_cost": 64,
+			"par_time_s": 9.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_1",
+					"kind": "mango",
+					"mass": 0.7,
+					"pos": [
+						0.0,
+						6.4
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 3740,
+			"targets": [
+				{
+					"hold_seconds": 4.0,
+					"id": "height_line",
+					"kind": "height_hold",
+					"min_y": 5.8,
+					"pos": [
+						0.0,
+						5.8
+					],
+					"size": [
+						10.0,
+						0.3
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "wood",
+					"pos": [
+						0.0,
+						-0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						16.0,
+						1.0
+					]
+				}
+			],
+			"theme": "science_fair",
+			"time_limit_s": 20.0,
+			"title": "Science Fair Sky-Spire",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "height_hold",
+			"wind_force": [
+				2.8,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"const_09_aquatic_dock": {
+			"anchors": [],
+			"budget": 135,
+			"build_zones": [
+				{
+					"h": 4.2,
+					"w": 11.5,
+					"x": 0.0,
+					"y": 1.5
+				}
+			],
+			"category": "construction",
+			"demo_blueprint": {},
+			"demo_caption": "Keep a fragile egg AND a heavy parcel balanced together on water for 5 seconds!",
+			"description": "Keep a fragile egg AND a heavy parcel balanced together on water for 5 seconds!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Wide bottle outriggers keep the dock stable; slippers prevent sliding.",
+			"id": "const_09_aquatic_dock",
+			"index": 21,
+			"inventory": {
+				"bamboo_stick": 6,
+				"bucket": 2,
+				"plastic_bottle": 8,
+				"rope": 4,
+				"slipper": 3,
+				"wooden_plank": 4
+			},
+			"par_cost": 86,
+			"par_time_s": 8.0,
+			"payloads": [
+				{
+					"fragile_impulse": 10.5,
+					"id": "egg_1",
+					"kind": "egg",
+					"mass": 0.75,
+					"pos": [
+						-1.0,
+						2.0
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "parcel_1",
+					"kind": "parcel",
+					"mass": 1.3,
+					"pos": [
+						1.0,
+						2.0
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 3877,
+			"targets": [
+				{
+					"hold_seconds": 4.5,
+					"id": "hold_1",
+					"kind": "height_hold",
+					"min_y": -0.25,
+					"pos": [
+						0.0,
+						-0.25
+					],
+					"size": [
+						12.0,
+						0.3
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						-8.5,
+						0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						3.0,
+						1.4
+					]
+				},
+				{
+					"kind": "bed",
+					"pos": [
+						0.0,
+						-2.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						15.0,
+						1.0
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						8.5,
+						0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						3.0,
+						1.4
+					]
+				}
+			],
+			"theme": "village_ghat",
+			"time_limit_s": 22.0,
+			"title": "Floating Tea Stall",
+			"unlocks_part": "",
+			"water_zones": [
+				{
+					"pos": [
+						0.0,
+						-0.9
+					],
+					"size": [
+						13.5,
+						2.4
+					]
+				}
+			],
+			"win_condition": "height_hold",
+			"wind_force": [
+				1.6,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"const_10_monsoon_overpass": {
+			"anchors": [
+				{
+					"id": "anchor_l",
+					"label": "Lamp Post",
+					"pos": [
+						-4.8,
+						4.6
+					]
+				},
+				{
+					"id": "anchor_r",
+					"label": "Pole Hook",
+					"pos": [
+						4.8,
+						4.6
+					]
+				}
+			],
+			"budget": 155,
+			"build_zones": [
+				{
+					"h": 6.0,
+					"w": 12.5,
+					"x": 0.0,
+					"y": 2.8
+				}
+			],
+			"category": "construction",
+			"demo_blueprint": {},
+			"demo_caption": "Span across flooded road spikes so the parcel cart crosses completely dry above y = 1.0m.",
+			"description": "Span across flooded road spikes so the parcel cart crosses completely dry above y = 1.0m.",
+			"gravity_scale": 1.0,
+			"hazards": [
+				{
+					"kind": "spikes",
+					"pos": [
+						0.0,
+						-1.2
+					],
+					"size": [
+						7.5,
+						0.6
+					]
+				}
+			],
+			"hint": "Build an arched bridge anchored on both banks, or motorize an elevated zipline shuttle.",
+			"id": "const_10_monsoon_overpass",
+			"index": 22,
+			"inventory": {
+				"bamboo_stick": 10,
+				"bicycle_wheel": 2,
+				"pulley": 2,
+				"rope": 8,
+				"small_motor": 1,
+				"wooden_plank": 6
+			},
+			"par_cost": 96,
+			"par_time_s": 14.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "parcel_1",
+					"kind": "heavy_crate",
+					"mass": 1.8,
+					"pos": [
+						-7.8,
+						2.5
+					]
+				}
+			],
+			"rain_enabled": true,
+			"seed": 4014,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.8,
+						2.0
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "cobble",
+					"pos": [
+						-7.5,
+						1.2
+					],
+					"rot_deg": -6.0,
+					"size": [
+						5.5,
+						1.2
+					]
+				},
+				{
+					"kind": "bed",
+					"pos": [
+						0.0,
+						-2.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						11.0,
+						0.9
+					]
+				},
+				{
+					"kind": "cobble",
+					"pos": [
+						7.5,
+						0.6
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.5,
+						1.2
+					]
+				}
+			],
+			"theme": "monsoon_lane",
+			"time_limit_s": 32.0,
+			"title": "Flood Bypass Bridge",
+			"unlocks_part": "",
+			"water_zones": [
+				{
+					"pos": [
+						0.0,
+						-0.8
+					],
+					"size": [
+						9.4,
+						1.8
+					]
+				}
+			],
+			"win_condition": "bridge_cross",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"mech_01_catapult_target": {
+			"anchors": [
+				{
+					"id": "anchor_pivot",
+					"label": "Anchor Pin",
+					"pos": [
+						-5.2,
+						1.4
+					]
+				}
+			],
+			"budget": 125,
+			"build_zones": [
+				{
+					"h": 4.8,
+					"w": 6.5,
+					"x": -5.2,
+					"y": 2.6
+				}
+			],
+			"category": "mechanical",
+			"demo_blueprint": {},
+			"demo_caption": "Launch the mango over the central courtyard wall into the rooftop target basket!",
+			"description": "Launch the mango over the central courtyard wall into the rooftop target basket!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Build a hinged bamboo lever powered by stretched rubber bands, coil springs, or a spinning motor arm!",
+			"id": "mech_01_catapult_target",
+			"index": 23,
+			"inventory": {
+				"bamboo_stick": 6,
+				"bucket": 2,
+				"hinge": 3,
+				"rubber_band": 4,
+				"slipper": 2,
+				"small_motor": 1,
+				"spring": 3,
+				"wooden_plank": 4
+			},
+			"par_cost": 72,
+			"par_time_s": 9.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_1",
+					"kind": "mango",
+					"mass": 0.9,
+					"pos": [
+						-4.8,
+						2.2
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 4151,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						4.8,
+						1.6
+					],
+					"required_count": 1,
+					"size": [
+						4.2,
+						2.4
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "terracotta",
+					"pos": [
+						-5.5,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						8.5,
+						1.0
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						0.5,
+						1.25
+					],
+					"rot_deg": 0.0,
+					"size": [
+						0.9,
+						2.5
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						6.5,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						7.0,
+						1.0
+					]
+				}
+			],
+			"theme": "rooftop",
+			"time_limit_s": 25.0,
+			"title": "Mango Catapult",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"mech_02_water_transfer": {
+			"anchors": [
+				{
+					"id": "anchor_crane",
+					"label": "Overhead Beam",
+					"pos": [
+						0.0,
+						5.2
+					]
+				}
+			],
+			"budget": 140,
+			"build_zones": [
+				{
+					"h": 6.0,
+					"w": 13.0,
+					"x": 0.0,
+					"y": 2.8
+				}
+			],
+			"category": "mechanical",
+			"demo_blueprint": {},
+			"demo_caption": "Transfer at least 5 water droplets from the left source tank over the wall into the garden barrel!",
+			"description": "Transfer at least 5 water droplets from the left source tank over the wall into the garden barrel!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Use a motorized bucket scoop on a hinged boom, a pulley hoist, or a tipping bamboo trough.",
+			"id": "mech_02_water_transfer",
+			"index": 24,
+			"inventory": {
+				"bamboo_stick": 8,
+				"bucket": 3,
+				"hinge": 3,
+				"old_fan": 2,
+				"pulley": 2,
+				"rope": 5,
+				"small_motor": 2,
+				"wooden_plank": 4
+			},
+			"par_cost": 86,
+			"par_time_s": 16.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_1",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-4.6,
+						2.2
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_2",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-4.3,
+						2.4
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_3",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-4.0,
+						2.2
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_4",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-4.5,
+						2.7
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_5",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-4.1,
+						2.7
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_6",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-3.8,
+						2.5
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_7",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-4.4,
+						3.0
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_8",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-3.9,
+						3.0
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 4288,
+			"targets": [
+				{
+					"id": "water_tank",
+					"kind": "goal_zone",
+					"pos": [
+						5.5,
+						1.4
+					],
+					"required_count": 5,
+					"size": [
+						3.4,
+						2.4
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "terracotta",
+					"pos": [
+						-5.5,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						8.0,
+						1.0
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						0.0,
+						1.6
+					],
+					"rot_deg": 0.0,
+					"size": [
+						0.8,
+						3.2
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						5.5,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						8.0,
+						1.0
+					]
+				}
+			],
+			"theme": "rooftop",
+			"time_limit_s": 35.0,
+			"title": "Rooftop Water Transfer",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "water_transfer",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"mech_03_heavy_lift": {
+			"anchors": [
+				{
+					"id": "anchor_well_top",
+					"label": "Well Beam",
+					"pos": [
+						-2.0,
+						6.2
+					]
+				},
+				{
+					"id": "anchor_side",
+					"label": "Side Hook",
+					"pos": [
+						3.2,
+						5.8
+					]
+				}
+			],
+			"budget": 135,
+			"build_zones": [
+				{
+					"h": 6.5,
+					"w": 12.0,
+					"x": 0.5,
+					"y": 3.4
+				}
+			],
+			"category": "mechanical",
+			"demo_blueprint": {},
+			"demo_caption": "Hoist the heavy brass crate up into the elevated platform zone (y >= 4.2m) and keep it lifted!",
+			"description": "Hoist the heavy brass crate up into the elevated platform zone (y >= 4.2m) and keep it lifted!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Rig a pulley & rope with a motorized winch, heavy counterweight bucket, or multiple balloons!",
+			"id": "mech_03_heavy_lift",
+			"index": 25,
+			"inventory": {
+				"balloon": 4,
+				"bamboo_stick": 6,
+				"bucket": 2,
+				"hinge": 2,
+				"pulley": 3,
+				"rope": 6,
+				"small_motor": 2,
+				"wooden_plank": 3
+			},
+			"par_cost": 82,
+			"par_time_s": 12.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "heavy_1",
+					"kind": "heavy_crate",
+					"mass": 3.2,
+					"pos": [
+						-2.0,
+						0.9
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 4425,
+			"targets": [
+				{
+					"hold_seconds": 2.5,
+					"id": "lift_zone",
+					"kind": "height_hold",
+					"min_y": 4.2,
+					"pos": [
+						-2.0,
+						4.2
+					],
+					"size": [
+						10.0,
+						0.3
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						0.0,
+						-0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						16.0,
+						1.0
+					]
+				}
+			],
+			"theme": "village_ghat",
+			"time_limit_s": 28.0,
+			"title": "Well Pulley Hoist",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "lift_height",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"mech_04_chain_reaction": {
+			"anchors": [],
+			"budget": 135,
+			"build_zones": [
+				{
+					"h": 5.8,
+					"w": 15.0,
+					"x": 0.0,
+					"y": 2.6
+				}
+			],
+			"category": "mechanical",
+			"demo_blueprint": {},
+			"demo_caption": "Trigger Switch A and then Switch B in a joyful chain reaction across the exhibition table!",
+			"description": "Trigger Switch A and then Switch B in a joyful chain reaction across the exhibition table!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Roll a mango/weight onto Switch A to tip a hinged lever or fan-launch a wheel into Switch B.",
+			"id": "mech_04_chain_reaction",
+			"index": 26,
+			"inventory": {
+				"bamboo_stick": 6,
+				"bicycle_wheel": 3,
+				"hinge": 3,
+				"old_fan": 2,
+				"rope": 4,
+				"rubber_band": 3,
+				"spring": 3,
+				"wooden_plank": 5
+			},
+			"par_cost": 82,
+			"par_time_s": 14.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "ball_1",
+					"kind": "mango",
+					"mass": 1.4,
+					"pos": [
+						-7.4,
+						3.6
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 4562,
+			"targets": [
+				{
+					"id": "sw_a",
+					"kind": "switch_a",
+					"pos": [
+						-1.8,
+						1.4
+					],
+					"size": [
+						1.5,
+						1.2
+					]
+				},
+				{
+					"id": "sw_b",
+					"kind": "switch_b",
+					"pos": [
+						6.5,
+						2.7
+					],
+					"size": [
+						1.6,
+						1.3
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "wood",
+					"pos": [
+						-6.5,
+						2.4
+					],
+					"rot_deg": -10.0,
+					"size": [
+						4.5,
+						0.8
+					]
+				},
+				{
+					"kind": "wood",
+					"pos": [
+						0.0,
+						0.4
+					],
+					"rot_deg": 0.0,
+					"size": [
+						14.0,
+						0.9
+					]
+				},
+				{
+					"kind": "wood",
+					"pos": [
+						6.5,
+						1.8
+					],
+					"rot_deg": 0.0,
+					"size": [
+						4.0,
+						0.8
+					]
+				}
+			],
+			"theme": "science_fair",
+			"time_limit_s": 30.0,
+			"title": "Science Fair Rube Machine",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "chain_reaction",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"mech_05_fan_glider": {
+			"anchors": [],
+			"budget": 125,
+			"build_zones": [
+				{
+					"h": 4.2,
+					"w": 5.0,
+					"x": -6.5,
+					"y": 3.8
+				}
+			],
+			"category": "mechanical",
+			"demo_blueprint": {},
+			"demo_caption": "Fly the parcel over the open sky gap using cardboard wings, balloons, and old table-fan thrust!",
+			"description": "Fly the parcel over the open sky gap using cardboard wings, balloons, and old table-fan thrust!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Balance balloon lift against payload weight and aim a powered fan forward.",
+			"id": "mech_05_fan_glider",
+			"index": 27,
+			"inventory": {
+				"balloon": 4,
+				"bamboo_stick": 5,
+				"bucket": 1,
+				"cardboard_sheet": 4,
+				"old_fan": 3,
+				"rope": 4,
+				"umbrella": 2
+			},
+			"par_cost": 74,
+			"par_time_s": 13.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "parcel_1",
+					"kind": "parcel",
+					"mass": 0.95,
+					"pos": [
+						-6.8,
+						3.5
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 4699,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.4,
+						2.5
+					],
+					"required_count": 1,
+					"size": [
+						3.0,
+						2.4
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "terracotta",
+					"pos": [
+						-7.2,
+						2.2
+					],
+					"rot_deg": 0.0,
+					"size": [
+						4.8,
+						0.9
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						7.2,
+						1.2
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.2,
+						1.0
+					]
+				}
+			],
+			"theme": "rooftop",
+			"time_limit_s": 30.0,
+			"title": "Kite Terrace Glider",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"mech_06_seesaw_launcher": {
+			"anchors": [
+				{
+					"id": "anchor_fulcrum",
+					"label": "Fulcrum Pin",
+					"pos": [
+						-2.5,
+						1.1
+					]
+				}
+			],
+			"budget": 105,
+			"build_zones": [
+				{
+					"h": 3.8,
+					"w": 6.5,
+					"x": -2.4,
+					"y": 2.0
+				}
+			],
+			"category": "mechanical",
+			"demo_blueprint": {},
+			"demo_caption": "Use the dropping heavy weight on one end of a plank seesaw to catapult the mango onto the high shelf!",
+			"description": "Use the dropping heavy weight on one end of a plank seesaw to catapult the mango onto the high shelf!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Place a hinge pivot under a plank; put the mango on the right tip and let the falling crate strike the left!",
+			"id": "mech_06_seesaw_launcher",
+			"index": 28,
+			"inventory": {
+				"bamboo_stick": 4,
+				"bucket": 1,
+				"hinge": 3,
+				"rubber_band": 2,
+				"slipper": 3,
+				"spring": 2,
+				"wooden_plank": 4
+			},
+			"par_cost": 58,
+			"par_time_s": 9.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_1",
+					"kind": "mango",
+					"mass": 0.8,
+					"pos": [
+						-0.5,
+						1.6
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_wt",
+					"kind": "heavy_crate",
+					"mass": 3.4,
+					"pos": [
+						-4.4,
+						5.2
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 4836,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						6.6,
+						4.9
+					],
+					"required_count": 1,
+					"size": [
+						3.0,
+						2.2
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "wood",
+					"pos": [
+						-2.5,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						10.0,
+						1.0
+					]
+				},
+				{
+					"kind": "wood",
+					"pos": [
+						6.5,
+						3.6
+					],
+					"rot_deg": 0.0,
+					"size": [
+						4.8,
+						0.9
+					]
+				}
+			],
+			"theme": "science_fair",
+			"time_limit_s": 22.0,
+			"title": "Chappal Seesaw Toss",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"mech_07_water_wheel": {
+			"anchors": [
+				{
+					"id": "anchor_wheel",
+					"label": "Canal Axle",
+					"pos": [
+						0.2,
+						2.6
+					]
+				}
+			],
+			"budget": 140,
+			"build_zones": [
+				{
+					"h": 5.8,
+					"w": 11.5,
+					"x": 0.0,
+					"y": 2.4
+				}
+			],
+			"category": "mechanical",
+			"demo_blueprint": {},
+			"demo_caption": "Scoop water droplets from the low canal basin up into the high irrigation channel!",
+			"description": "Scoop water droplets from the low canal basin up into the high irrigation channel!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Spin a motorized bucket wheel or lift buckets with a pulley + balloon counterbalance.",
+			"id": "mech_07_water_wheel",
+			"index": 29,
+			"inventory": {
+				"bamboo_stick": 6,
+				"bucket": 4,
+				"hinge": 3,
+				"pulley": 2,
+				"rope": 4,
+				"small_motor": 2,
+				"wooden_plank": 4
+			},
+			"par_cost": 88,
+			"par_time_s": 16.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_1",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-3.6,
+						1.2
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_2",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-3.3,
+						1.5
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_3",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-3.0,
+						1.2
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_4",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-3.5,
+						1.8
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_5",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-3.1,
+						1.8
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "drop_6",
+					"kind": "water_drop",
+					"mass": 0.35,
+					"pos": [
+						-2.8,
+						1.5
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 4973,
+			"targets": [
+				{
+					"id": "canal_goal",
+					"kind": "goal_zone",
+					"pos": [
+						5.8,
+						3.8
+					],
+					"required_count": 4,
+					"size": [
+						3.4,
+						2.2
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						-4.5,
+						-0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						7.5,
+						1.0
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						5.5,
+						2.4
+					],
+					"rot_deg": 0.0,
+					"size": [
+						7.0,
+						0.9
+					]
+				}
+			],
+			"theme": "village_ghat",
+			"time_limit_s": 35.0,
+			"title": "Canal Bucket Lift",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "water_transfer",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"mech_08_twin_switch": {
+			"anchors": [],
+			"budget": 140,
+			"build_zones": [
+				{
+					"h": 5.2,
+					"w": 13.0,
+					"x": 0.0,
+					"y": 2.4
+				}
+			],
+			"category": "mechanical",
+			"demo_blueprint": {},
+			"demo_caption": "Ring BOTH station bells (Switch A on the left, Switch B on the right) from one contraption!",
+			"description": "Ring BOTH station bells (Switch A on the left, Switch B on the right) from one contraption!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Split a central drop using two opposite levers, a fan + cart combo, or mirrored springs.",
+			"id": "mech_08_twin_switch",
+			"index": 30,
+			"inventory": {
+				"bamboo_stick": 8,
+				"bicycle_wheel": 3,
+				"hinge": 3,
+				"old_fan": 2,
+				"rubber_band": 3,
+				"small_motor": 2,
+				"spring": 3,
+				"wooden_plank": 4
+			},
+			"par_cost": 86,
+			"par_time_s": 14.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "ball_l",
+					"kind": "mango",
+					"mass": 1.1,
+					"pos": [
+						-0.8,
+						3.2
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "ball_r",
+					"kind": "mango",
+					"mass": 1.1,
+					"pos": [
+						0.8,
+						3.2
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 5110,
+			"targets": [
+				{
+					"id": "sw_a",
+					"kind": "switch_a",
+					"pos": [
+						-6.8,
+						1.2
+					],
+					"size": [
+						1.8,
+						1.4
+					]
+				},
+				{
+					"id": "sw_b",
+					"kind": "switch_b",
+					"pos": [
+						6.8,
+						1.2
+					],
+					"size": [
+						1.8,
+						1.4
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						0.0,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						18.0,
+						1.0
+					]
+				}
+			],
+			"theme": "railway_arch",
+			"time_limit_s": 30.0,
+			"title": "Dual Bell Circuit",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "chain_reaction",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"mech_09_crane_swing": {
+			"anchors": [
+				{
+					"id": "anchor_gantry",
+					"label": "Gantry Hook",
+					"pos": [
+						0.0,
+						5.6
+					]
+				}
+			],
+			"budget": 145,
+			"build_zones": [
+				{
+					"h": 6.4,
+					"w": 14.0,
+					"x": 0.0,
+					"y": 3.0
+				}
+			],
+			"category": "mechanical",
+			"demo_blueprint": {},
+			"demo_caption": "Pick up the heavy parcel from the left pit and swing or shuttle it over to the right dock.",
+			"description": "Pick up the heavy parcel from the left pit and swing or shuttle it over to the right dock.",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Build a tall jib crane suspended from the central overhead hook, or a motorized overhead trolley.",
+			"id": "mech_09_crane_swing",
+			"index": 31,
+			"inventory": {
+				"bamboo_stick": 8,
+				"bucket": 2,
+				"hinge": 3,
+				"old_fan": 2,
+				"pulley": 3,
+				"rope": 6,
+				"small_motor": 2,
+				"wooden_plank": 4
+			},
+			"par_cost": 92,
+			"par_time_s": 16.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "parcel_1",
+					"kind": "heavy_crate",
+					"mass": 2.2,
+					"pos": [
+						-5.2,
+						1.1
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 5247,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						6.4,
+						1.5
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "wood",
+					"pos": [
+						-6.0,
+						-0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.5,
+						1.0
+					]
+				},
+				{
+					"kind": "wood",
+					"pos": [
+						0.0,
+						1.2
+					],
+					"rot_deg": 0.0,
+					"size": [
+						1.2,
+						3.2
+					]
+				},
+				{
+					"kind": "wood",
+					"pos": [
+						6.2,
+						0.2
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.5,
+						1.0
+					]
+				}
+			],
+			"theme": "science_fair",
+			"time_limit_s": 34.0,
+			"title": "Bazaar Swing Crane",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"mech_10_trebuchet": {
+			"anchors": [
+				{
+					"id": "anchor_pivot",
+					"label": "Trebuchet Axle",
+					"pos": [
+						-6.8,
+						2.2
+					]
+				}
+			],
+			"budget": 145,
+			"build_zones": [
+				{
+					"h": 5.2,
+					"w": 6.5,
+					"x": -6.5,
+					"y": 2.8
+				}
+			],
+			"category": "mechanical",
+			"demo_blueprint": {},
+			"demo_caption": "Hurl the mango 11 meters across the exhibition hall and over a towering divider wall!",
+			"description": "Hurl the mango 11 meters across the exhibition hall and over a towering divider wall!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Combine a long hinged throwing arm, counterweight bucket/crate, and rubber-band snap!",
+			"id": "mech_10_trebuchet",
+			"index": 32,
+			"inventory": {
+				"bamboo_stick": 8,
+				"bucket": 2,
+				"hinge": 3,
+				"rope": 4,
+				"rubber_band": 4,
+				"slipper": 2,
+				"spring": 3,
+				"wooden_plank": 4
+			},
+			"par_cost": 90,
+			"par_time_s": 11.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_1",
+					"kind": "mango",
+					"mass": 0.85,
+					"pos": [
+						-5.8,
+						2.2
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "cw_1",
+					"kind": "heavy_crate",
+					"mass": 3.5,
+					"pos": [
+						-8.2,
+						4.4
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 5384,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.8,
+						1.5
+					],
+					"required_count": 1,
+					"size": [
+						3.2,
+						2.4
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "wood",
+					"pos": [
+						-6.8,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						7.0,
+						1.0
+					]
+				},
+				{
+					"kind": "wood",
+					"pos": [
+						0.0,
+						2.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						0.9,
+						5.0
+					]
+				},
+				{
+					"kind": "wood",
+					"pos": [
+						7.5,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						6.5,
+						1.0
+					]
+				}
+			],
+			"theme": "science_fair",
+			"time_limit_s": 26.0,
+			"title": "Grand Exhibition Trebuchet",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"surv_01_debris_shelter": {
+			"anchors": [],
+			"budget": 115,
+			"build_zones": [
+				{
+					"h": 4.8,
+					"w": 8.5,
+					"x": 0.0,
+					"y": 2.4
+				}
+			],
+			"category": "survival",
+			"demo_blueprint": {},
+			"demo_caption": "Protect the fragile egg for 6 seconds from falling rooftop tiles and hailstones!",
+			"description": "Protect the fragile egg for 6 seconds from falling rooftop tiles and hailstones!",
+			"gravity_scale": 1.0,
+			"hazards": [
+				{
+					"interval_s": 0.65,
+					"kind": "debris_spawner",
+					"mass": 1.1,
+					"pos": [
+						0.0,
+						7.5
+					],
+					"width": 5.2
+				}
+			],
+			"hint": "Build an angled A-frame roof of wooden planks, umbrellas, and rubber chappal cushions over the egg.",
+			"id": "surv_01_debris_shelter",
+			"index": 33,
+			"inventory": {
+				"bamboo_stick": 8,
+				"rope": 4,
+				"slipper": 3,
+				"spring": 2,
+				"umbrella": 3,
+				"wooden_plank": 4
+			},
+			"par_cost": 68,
+			"par_time_s": 7.0,
+			"payloads": [
+				{
+					"fragile_impulse": 8.5,
+					"id": "egg_1",
+					"kind": "egg",
+					"mass": 0.75,
+					"pos": [
+						0.0,
+						0.7
+					]
+				}
+			],
+			"rain_enabled": true,
+			"seed": 5521,
+			"targets": [
+				{
+					"duration_s": 6.0,
+					"id": "survive_1",
+					"kind": "survive_duration",
+					"pos": [
+						0.0,
+						1.2
+					],
+					"size": [
+						6.0,
+						2.5
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "cobble",
+					"pos": [
+						0.0,
+						-0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						16.0,
+						1.0
+					]
+				}
+			],
+			"theme": "monsoon_lane",
+			"time_limit_s": 16.0,
+			"title": "Hailstorm Canopy",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "survive_duration",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"surv_02_monsoon_gust": {
+			"anchors": [
+				{
+					"id": "anchor_l",
+					"label": "Left Bolt",
+					"pos": [
+						-3.2,
+						0.2
+					]
+				},
+				{
+					"id": "anchor_r",
+					"label": "Right Bolt",
+					"pos": [
+						3.2,
+						0.2
+					]
+				}
+			],
+			"budget": 110,
+			"build_zones": [
+				{
+					"h": 4.0,
+					"w": 8.0,
+					"x": 0.0,
+					"y": 2.0
+				}
+			],
+			"category": "survival",
+			"demo_blueprint": {},
+			"demo_caption": "Keep the fragile egg inside the rooftop safety circle during 6 seconds of fierce oscillating gusts!",
+			"description": "Keep the fragile egg inside the rooftop safety circle during 6 seconds of fierce oscillating gusts!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Anchor down a protective cradle with slippers, heavy planks, and side braces.",
+			"id": "surv_02_monsoon_gust",
+			"index": 34,
+			"inventory": {
+				"bamboo_stick": 6,
+				"bucket": 2,
+				"hinge": 2,
+				"rope": 5,
+				"slipper": 4,
+				"wooden_plank": 4
+			},
+			"par_cost": 66,
+			"par_time_s": 7.0,
+			"payloads": [
+				{
+					"fragile_impulse": 8.5,
+					"id": "egg_1",
+					"kind": "egg",
+					"mass": 0.75,
+					"pos": [
+						0.0,
+						0.8
+					]
+				}
+			],
+			"rain_enabled": true,
+			"seed": 5658,
+			"targets": [
+				{
+					"duration_s": 6.0,
+					"id": "survive_1",
+					"kind": "survive_duration",
+					"pos": [
+						0.0,
+						1.2
+					],
+					"size": [
+						5.5,
+						2.8
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "terracotta",
+					"pos": [
+						0.0,
+						-0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						14.0,
+						1.0
+					]
+				}
+			],
+			"theme": "rooftop",
+			"time_limit_s": 16.0,
+			"title": "Cyclone Terrace Hold",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "survive_duration",
+			"wind_force": [
+				6.8,
+				0.0
+			],
+			"wind_gust": true
+		},
+		"surv_03_spike_gauntlet": {
+			"anchors": [],
+			"budget": 135,
+			"build_zones": [
+				{
+					"h": 4.2,
+					"w": 5.0,
+					"x": -6.8,
+					"y": 2.2
+				}
+			],
+			"category": "survival",
+			"demo_blueprint": {},
+			"demo_caption": "Cross the thorn-lined railway track without popping balloons or shattering your fragile parcel!",
+			"description": "Cross the thorn-lined railway track without popping balloons or shattering your fragile parcel!",
+			"gravity_scale": 1.0,
+			"hazards": [
+				{
+					"kind": "spikes",
+					"pos": [
+						-1.2,
+						0.2
+					],
+					"size": [
+						2.4,
+						0.5
+					]
+				},
+				{
+					"kind": "spikes",
+					"pos": [
+						3.2,
+						0.2
+					],
+					"size": [
+						2.4,
+						0.5
+					]
+				},
+				{
+					"interval_s": 0.9,
+					"kind": "debris_spawner",
+					"mass": 0.8,
+					"pos": [
+						1.0,
+						7.2
+					],
+					"width": 6.0
+				}
+			],
+			"hint": "Raise the chassis on tall wheels, protect the bottom with slippers/planks, and outrun overhead pebbles.",
+			"id": "surv_03_spike_gauntlet",
+			"index": 35,
+			"inventory": {
+				"balloon": 2,
+				"bamboo_stick": 6,
+				"bicycle_wheel": 4,
+				"slipper": 4,
+				"small_motor": 2,
+				"umbrella": 2,
+				"wooden_plank": 4
+			},
+			"par_cost": 82,
+			"par_time_s": 13.0,
+			"payloads": [
+				{
+					"fragile_impulse": 10.5,
+					"id": "egg_1",
+					"kind": "egg",
+					"mass": 0.85,
+					"pos": [
+						-7.0,
+						2.0
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 5795,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.5,
+						1.2
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.2
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						0.0,
+						-0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						20.0,
+						1.0
+					]
+				}
+			],
+			"theme": "railway_arch",
+			"time_limit_s": 28.0,
+			"title": "Thorny Track Survival",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"surv_04_balance_beam": {
+			"anchors": [],
+			"budget": 110,
+			"build_zones": [
+				{
+					"h": 4.2,
+					"w": 8.0,
+					"x": 0.0,
+					"y": 2.0
+				}
+			],
+			"category": "survival",
+			"demo_blueprint": {},
+			"demo_caption": "Keep the structure and BOTH mangoes balanced atop a narrow central pillar for 5.5 seconds!",
+			"description": "Keep the structure and BOTH mangoes balanced atop a narrow central pillar for 5.5 seconds!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Lower the center of gravity with counterweighted hanging buckets or wide bamboo outriggers.",
+			"id": "surv_04_balance_beam",
+			"index": 36,
+			"inventory": {
+				"bamboo_stick": 8,
+				"bucket": 2,
+				"plastic_bottle": 2,
+				"rope": 4,
+				"slipper": 2,
+				"wooden_plank": 4
+			},
+			"par_cost": 66,
+			"par_time_s": 7.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_1",
+					"kind": "mango",
+					"mass": 1.0,
+					"pos": [
+						-1.1,
+						2.3
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_2",
+					"kind": "mango",
+					"mass": 1.2,
+					"pos": [
+						1.1,
+						2.3
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 5932,
+			"targets": [
+				{
+					"duration_s": 5.5,
+					"id": "survive_1",
+					"kind": "survive_duration",
+					"pos": [
+						0.0,
+						2.4
+					],
+					"size": [
+						6.5,
+						3.2
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						0.0,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						1.2,
+						2.2
+					]
+				}
+			],
+			"theme": "village_ghat",
+			"time_limit_s": 16.0,
+			"title": "Tightrope Balance",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "survive_duration",
+			"wind_force": [
+				2.0,
+				0.0
+			],
+			"wind_gust": true
+		},
+		"surv_05_rain_and_wind": {
+			"anchors": [],
+			"budget": 105,
+			"build_zones": [
+				{
+					"h": 4.4,
+					"w": 7.5,
+					"x": 0.0,
+					"y": 2.2
+				}
+			],
+			"category": "survival",
+			"demo_blueprint": {},
+			"demo_caption": "Shield the fragile egg for 6 seconds! Warning: cardboard softens quickly in monsoon rain.",
+			"description": "Shield the fragile egg for 6 seconds! Warning: cardboard softens quickly in monsoon rain.",
+			"gravity_scale": 1.0,
+			"hazards": [
+				{
+					"interval_s": 0.55,
+					"kind": "debris_spawner",
+					"mass": 1.15,
+					"pos": [
+						0.0,
+						7.5
+					],
+					"width": 4.8
+				}
+			],
+			"hint": "Rely on durable umbrellas, wooden planks, and slippers rather than fragile cardboard.",
+			"id": "surv_05_rain_and_wind",
+			"index": 37,
+			"inventory": {
+				"bamboo_stick": 6,
+				"cardboard_sheet": 6,
+				"slipper": 3,
+				"spring": 2,
+				"umbrella": 2,
+				"wooden_plank": 3
+			},
+			"par_cost": 62,
+			"par_time_s": 7.0,
+			"payloads": [
+				{
+					"fragile_impulse": 8.5,
+					"id": "egg_1",
+					"kind": "egg",
+					"mass": 0.75,
+					"pos": [
+						0.0,
+						0.8
+					]
+				}
+			],
+			"rain_enabled": true,
+			"seed": 6069,
+			"targets": [
+				{
+					"duration_s": 6.0,
+					"id": "survive_1",
+					"kind": "survive_duration",
+					"pos": [
+						0.0,
+						1.2
+					],
+					"size": [
+						5.5,
+						2.6
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "cobble",
+					"pos": [
+						0.0,
+						-0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						16.0,
+						1.0
+					]
+				}
+			],
+			"theme": "monsoon_lane",
+			"time_limit_s": 16.0,
+			"title": "Cardboard in the Storm",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "survive_duration",
+			"wind_force": [
+				4.2,
+				0.0
+			],
+			"wind_gust": true
+		},
+		"surv_06_boulder_barrage": {
+			"anchors": [],
+			"budget": 125,
+			"build_zones": [
+				{
+					"h": 4.6,
+					"w": 8.0,
+					"x": 0.0,
+					"y": 2.4
+				}
+			],
+			"category": "survival",
+			"demo_blueprint": {},
+			"demo_caption": "Heavy stones rain down! Build a shock-absorbing deflector shelter to protect the egg for 6 seconds.",
+			"description": "Heavy stones rain down! Build a shock-absorbing deflector shelter to protect the egg for 6 seconds.",
+			"gravity_scale": 1.0,
+			"hazards": [
+				{
+					"interval_s": 0.5,
+					"kind": "debris_spawner",
+					"mass": 1.75,
+					"pos": [
+						0.0,
+						8.0
+					],
+					"width": 4.4
+				}
+			],
+			"hint": "Slope the roof at 35° with springs and rubber chappals so boulders bounce sideways!",
+			"id": "surv_06_boulder_barrage",
+			"index": 38,
+			"inventory": {
+				"bamboo_stick": 8,
+				"rubber_band": 3,
+				"slipper": 4,
+				"spring": 4,
+				"umbrella": 1,
+				"wooden_plank": 4
+			},
+			"par_cost": 76,
+			"par_time_s": 7.0,
+			"payloads": [
+				{
+					"fragile_impulse": 8.0,
+					"id": "egg_1",
+					"kind": "egg",
+					"mass": 0.75,
+					"pos": [
+						0.0,
+						0.8
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 6206,
+			"targets": [
+				{
+					"duration_s": 6.0,
+					"id": "survive_1",
+					"kind": "survive_duration",
+					"pos": [
+						0.0,
+						1.2
+					],
+					"size": [
+						6.0,
+						2.6
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						0.0,
+						-0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						16.0,
+						1.0
+					]
+				}
+			],
+			"theme": "railway_arch",
+			"time_limit_s": 16.0,
+			"title": "Quarry Rockslide Shield",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "survive_duration",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"surv_07_moving_raft_storm": {
+			"anchors": [],
+			"budget": 130,
+			"build_zones": [
+				{
+					"h": 4.8,
+					"w": 5.5,
+					"x": -5.5,
+					"y": 2.4
+				}
+			],
+			"category": "survival",
+			"demo_blueprint": {},
+			"demo_caption": "Sail across the ghat river while coconuts fall from overhanging trees!",
+			"description": "Sail across the ghat river while coconuts fall from overhanging trees!",
+			"gravity_scale": 1.0,
+			"hazards": [
+				{
+					"interval_s": 0.75,
+					"kind": "debris_spawner",
+					"mass": 1.0,
+					"pos": [
+						0.0,
+						7.6
+					],
+					"width": 7.5
+				}
+			],
+			"hint": "Put a bottle raft beneath, a motor fan behind, and an umbrella shield on top.",
+			"id": "surv_07_moving_raft_storm",
+			"index": 39,
+			"inventory": {
+				"bamboo_stick": 6,
+				"bucket": 1,
+				"old_fan": 2,
+				"plastic_bottle": 6,
+				"rope": 4,
+				"umbrella": 2,
+				"wooden_plank": 4
+			},
+			"par_cost": 80,
+			"par_time_s": 14.0,
+			"payloads": [
+				{
+					"fragile_impulse": 10.5,
+					"id": "egg_1",
+					"kind": "egg",
+					"mass": 0.8,
+					"pos": [
+						-5.8,
+						1.8
+					]
+				}
+			],
+			"rain_enabled": true,
+			"seed": 6343,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.8,
+						1.4
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.2
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						-7.8,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.5,
+						1.2
+					]
+				},
+				{
+					"kind": "bed",
+					"pos": [
+						0.0,
+						-2.3
+					],
+					"rot_deg": 0.0,
+					"size": [
+						11.0,
+						1.0
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						7.8,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.5,
+						1.2
+					]
+				}
+			],
+			"theme": "village_ghat",
+			"time_limit_s": 32.0,
+			"title": "Stormy River Crossing",
+			"unlocks_part": "",
+			"water_zones": [
+				{
+					"pos": [
+						0.0,
+						-0.85
+					],
+					"size": [
+						9.4,
+						2.1
+					]
+				}
+			],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"surv_08_balloon_sky_shield": {
+			"anchors": [],
+			"budget": 125,
+			"build_zones": [
+				{
+					"h": 4.4,
+					"w": 4.8,
+					"x": -6.5,
+					"y": 2.6
+				}
+			],
+			"category": "survival",
+			"demo_blueprint": {},
+			"demo_caption": "Fly the fragile egg across the courtyard between floor spikes and hanging ceiling thorns!",
+			"description": "Fly the fragile egg across the courtyard between floor spikes and hanging ceiling thorns!",
+			"gravity_scale": 1.0,
+			"hazards": [
+				{
+					"kind": "spikes",
+					"pos": [
+						0.0,
+						-1.8
+					],
+					"size": [
+						9.0,
+						0.6
+					]
+				},
+				{
+					"kind": "spikes",
+					"pos": [
+						0.0,
+						6.2
+					],
+					"size": [
+						8.5,
+						0.6
+					]
+				}
+			],
+			"hint": "Balance balloon lift carefully so you glide mid-air without hitting ceiling thorns, and push with an old fan.",
+			"id": "surv_08_balloon_sky_shield",
+			"index": 40,
+			"inventory": {
+				"balloon": 4,
+				"bamboo_stick": 4,
+				"bucket": 1,
+				"cardboard_sheet": 3,
+				"old_fan": 2,
+				"rope": 4,
+				"slipper": 3,
+				"umbrella": 2
+			},
+			"par_cost": 76,
+			"par_time_s": 13.0,
+			"payloads": [
+				{
+					"fragile_impulse": 9.5,
+					"id": "egg_1",
+					"kind": "egg",
+					"mass": 0.8,
+					"pos": [
+						-6.6,
+						2.0
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 6480,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.5,
+						1.4
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.2
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "terracotta",
+					"pos": [
+						-7.5,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.0,
+						1.0
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						7.5,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.0,
+						1.0
+					]
+				}
+			],
+			"theme": "rooftop",
+			"time_limit_s": 28.0,
+			"title": "Float Through Hazards",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"surv_09_earthquake_jolt": {
+			"anchors": [],
+			"budget": 130,
+			"build_zones": [
+				{
+					"h": 5.0,
+					"w": 8.5,
+					"x": 0.0,
+					"y": 2.4
+				}
+			],
+			"category": "survival",
+			"demo_blueprint": {},
+			"demo_caption": "Keep the fragile egg trophy elevated above y = 3.2m through strong rhythmic wind jolts for 6 seconds!",
+			"description": "Keep the fragile egg trophy elevated above y = 3.2m through strong rhythmic wind jolts for 6 seconds!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Shock-isolate the egg cradle using springs and slippers atop a wide bamboo truss.",
+			"id": "surv_09_earthquake_jolt",
+			"index": 41,
+			"inventory": {
+				"bamboo_stick": 10,
+				"bucket": 2,
+				"rope": 6,
+				"slipper": 4,
+				"spring": 4,
+				"wooden_plank": 4
+			},
+			"par_cost": 82,
+			"par_time_s": 7.5,
+			"payloads": [
+				{
+					"fragile_impulse": 8.0,
+					"id": "egg_1",
+					"kind": "egg",
+					"mass": 0.75,
+					"pos": [
+						0.0,
+						3.8
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 6617,
+			"targets": [
+				{
+					"duration_s": 6.0,
+					"id": "survive_1",
+					"kind": "survive_duration",
+					"min_y": 3.0,
+					"pos": [
+						0.0,
+						3.8
+					],
+					"size": [
+						5.5,
+						3.5
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "wood",
+					"pos": [
+						0.0,
+						-0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						14.0,
+						1.0
+					]
+				}
+			],
+			"theme": "science_fair",
+			"time_limit_s": 18.0,
+			"title": "Tremor-Proof Tower",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "survive_duration",
+			"wind_force": [
+				5.8,
+				0.0
+			],
+			"wind_gust": true
+		},
+		"surv_10_grand_jugaad_finale": {
+			"anchors": [],
+			"budget": 180,
+			"build_zones": [
+				{
+					"h": 4.8,
+					"w": 5.5,
+					"x": -6.8,
+					"y": 2.5
+				}
+			],
+			"category": "survival",
+			"demo_blueprint": {},
+			"demo_caption": "The ultimate test: escort the fragile egg across water, wind gusts, falling debris, and a final climb!",
+			"description": "The ultimate test: escort the fragile egg across water, wind gusts, falling debris, and a final climb!",
+			"gravity_scale": 1.0,
+			"hazards": [
+				{
+					"interval_s": 0.85,
+					"kind": "debris_spawner",
+					"mass": 0.9,
+					"pos": [
+						0.0,
+						7.8
+					],
+					"width": 8.0
+				}
+			],
+			"hint": "Combine every craft: bottle pontoons, wheel axles, motor drive, umbrella roof shield, and chappal shock pads!",
+			"id": "surv_10_grand_jugaad_finale",
+			"index": 42,
+			"inventory": {
+				"bamboo_stick": 8,
+				"bicycle_wheel": 4,
+				"bucket": 2,
+				"hinge": 2,
+				"old_fan": 2,
+				"plastic_bottle": 6,
+				"rope": 4,
+				"rubber_band": 2,
+				"slipper": 4,
+				"small_motor": 2,
+				"spring": 3,
+				"umbrella": 2,
+				"wooden_plank": 6
+			},
+			"par_cost": 118,
+			"par_time_s": 20.0,
+			"payloads": [
+				{
+					"fragile_impulse": 11.0,
+					"id": "egg_1",
+					"kind": "egg",
+					"mass": 0.85,
+					"pos": [
+						-7.2,
+						2.0
+					]
+				}
+			],
+			"rain_enabled": true,
+			"seed": 6754,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						8.2,
+						2.2
+					],
+					"required_count": 1,
+					"size": [
+						3.0,
+						2.4
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "wood",
+					"pos": [
+						-8.2,
+						0.2
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.0,
+						1.1
+					]
+				},
+				{
+					"kind": "bed",
+					"pos": [
+						-0.5,
+						-2.2
+					],
+					"rot_deg": 0.0,
+					"size": [
+						8.5,
+						0.9
+					]
+				},
+				{
+					"kind": "wood",
+					"pos": [
+						6.8,
+						0.4
+					],
+					"rot_deg": 12.0,
+					"size": [
+						6.8,
+						1.0
+					]
+				}
+			],
+			"theme": "science_fair",
+			"time_limit_s": 42.0,
+			"title": "The Grand Jugaad Cup",
+			"unlocks_part": "",
+			"water_zones": [
+				{
+					"pos": [
+						-0.8,
+						-0.85
+					],
+					"size": [
+						7.2,
+						2.0
+					]
+				}
+			],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				-2.6,
+				0.0
+			],
+			"wind_gust": true
+		},
+		"trans_01_mango_river": {
+			"anchors": [
+				{
+					"id": "anchor_left",
+					"label": "Ghat Tree",
+					"pos": [
+						-5.0,
+						5.2
+					]
+				},
+				{
+					"id": "anchor_right",
+					"label": "Far Post",
+					"pos": [
+						5.5,
+						5.2
+					]
+				}
+			],
+			"budget": 110,
+			"build_zones": [
+				{
+					"h": 7.0,
+					"w": 17.0,
+					"x": -1.0,
+					"y": 2.8
+				}
+			],
+			"category": "transportation",
+			"demo_blueprint": {},
+			"demo_caption": "Carry the mango across the calm river. Float a bottle raft, swing a ropeway, or catapult it!",
+			"description": "Carry the mango across the calm river. Float a bottle raft, swing a ropeway, or catapult it!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Plastic bottles float effortlessly — strap two under a plank or bucket with a fan/motor, or string a ropeway from the hooks!",
+			"id": "trans_01_mango_river",
+			"index": 3,
+			"inventory": {
+				"bamboo_stick": 6,
+				"bicycle_wheel": 2,
+				"bucket": 2,
+				"old_fan": 2,
+				"plastic_bottle": 6,
+				"rope": 4,
+				"rubber_band": 3,
+				"small_motor": 1,
+				"wooden_plank": 4
+			},
+			"par_cost": 62,
+			"par_time_s": 14.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_1",
+					"kind": "mango",
+					"mass": 1.0,
+					"pos": [
+						-5.2,
+						1.65
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 1411,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						6.1,
+						1.5
+					],
+					"required_count": 1,
+					"size": [
+						3.6,
+						2.2
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						-7.8,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						6.4,
+						1.4
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						-3.8,
+						-0.38
+					],
+					"rot_deg": -16.0,
+					"size": [
+						3.6,
+						0.55
+					]
+				},
+				{
+					"kind": "bed",
+					"pos": [
+						0.0,
+						-2.3
+					],
+					"rot_deg": 0.0,
+					"size": [
+						10.0,
+						1.0
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						3.8,
+						-0.38
+					],
+					"rot_deg": 16.0,
+					"size": [
+						3.6,
+						0.55
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						7.8,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						6.4,
+						1.4
+					]
+				}
+			],
+			"theme": "village_ghat",
+			"time_limit_s": 32.0,
+			"title": "Mango Across the Ghat",
+			"unlocks_part": "old_fan",
+			"water_zones": [
+				{
+					"pos": [
+						0.0,
+						-0.68
+					],
+					"size": [
+						8.8,
+						2.12
+					]
+				}
+			],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"trans_02_fragile_egg": {
+			"anchors": [],
+			"budget": 120,
+			"build_zones": [
+				{
+					"h": 4.5,
+					"w": 5.5,
+					"x": -5.8,
+					"y": 2.2
+				}
+			],
+			"category": "transportation",
+			"demo_blueprint": {},
+			"demo_caption": "Deliver the fragile egg intact across cobblestone bumps. Hard jolts will crack the shell!",
+			"description": "Deliver the fragile egg intact across cobblestone bumps. Hard jolts will crack the shell!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Cushion the bucket or deck with rubber chappals, springs, or a balloon lift.",
+			"id": "trans_02_fragile_egg",
+			"index": 4,
+			"inventory": {
+				"bamboo_stick": 4,
+				"bicycle_wheel": 4,
+				"bucket": 2,
+				"rubber_band": 2,
+				"slipper": 4,
+				"small_motor": 2,
+				"spring": 3,
+				"wooden_plank": 4
+			},
+			"par_cost": 74,
+			"par_time_s": 14.0,
+			"payloads": [
+				{
+					"fragile_impulse": 9.5,
+					"id": "egg_1",
+					"kind": "egg",
+					"mass": 0.75,
+					"pos": [
+						-6.0,
+						2.0
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 1548,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.4,
+						1.3
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "cobble",
+					"pos": [
+						-6.5,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						6.5,
+						1.0
+					]
+				},
+				{
+					"kind": "cobble",
+					"pos": [
+						-2.0,
+						0.2
+					],
+					"rot_deg": 12.0,
+					"size": [
+						1.5,
+						0.7
+					]
+				},
+				{
+					"kind": "cobble",
+					"pos": [
+						0.4,
+						0.25
+					],
+					"rot_deg": -10.0,
+					"size": [
+						1.6,
+						0.7
+					]
+				},
+				{
+					"kind": "cobble",
+					"pos": [
+						2.8,
+						0.2
+					],
+					"rot_deg": 10.0,
+					"size": [
+						1.5,
+						0.7
+					]
+				},
+				{
+					"kind": "cobble",
+					"pos": [
+						7.0,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						6.0,
+						1.0
+					]
+				}
+			],
+			"theme": "monsoon_lane",
+			"time_limit_s": 30.0,
+			"title": "Monsoon Egg Express",
+			"unlocks_part": "rubber_band",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"trans_03_broken_parcel": {
+			"anchors": [],
+			"budget": 115,
+			"build_zones": [
+				{
+					"h": 6.5,
+					"w": 15.0,
+					"x": -1.5,
+					"y": 2.8
+				}
+			],
+			"category": "transportation",
+			"demo_blueprint": {},
+			"demo_caption": "Haul the heavy parcel over stepped railway masonry without getting snagged.",
+			"description": "Haul the heavy parcel over stepped railway masonry without getting snagged.",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Large bicycle wheels climb steps, or build a ramp bridge with planks and bamboo.",
+			"id": "trans_03_broken_parcel",
+			"index": 5,
+			"inventory": {
+				"bamboo_stick": 6,
+				"bicycle_wheel": 4,
+				"hinge": 2,
+				"old_fan": 2,
+				"rope": 3,
+				"small_motor": 2,
+				"wooden_plank": 5
+			},
+			"par_cost": 72,
+			"par_time_s": 13.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "parcel_1",
+					"kind": "parcel",
+					"mass": 1.5,
+					"pos": [
+						-6.5,
+						2.1
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 1685,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						6.8,
+						2.4
+					],
+					"required_count": 1,
+					"size": [
+						2.6,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						-7.0,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.5,
+						1.0
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						-2.5,
+						0.55
+					],
+					"rot_deg": 0.0,
+					"size": [
+						3.0,
+						1.2
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						1.2,
+						1.1
+					],
+					"rot_deg": 0.0,
+					"size": [
+						3.2,
+						1.2
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						6.0,
+						1.1
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.5,
+						1.2
+					]
+				}
+			],
+			"theme": "railway_arch",
+			"time_limit_s": 30.0,
+			"title": "Broken Steps Delivery",
+			"unlocks_part": "spring",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"trans_04_uphill_climb": {
+			"anchors": [],
+			"budget": 125,
+			"build_zones": [
+				{
+					"h": 4.2,
+					"w": 5.0,
+					"x": -6.5,
+					"y": 2.0
+				}
+			],
+			"category": "transportation",
+			"demo_blueprint": {},
+			"demo_caption": "Move the heavy mango crate up a steep 22-degree terrace slope.",
+			"description": "Move the heavy mango crate up a steep 22-degree terrace slope.",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Keep center of mass low between wide bicycle wheels, or push with two fans!",
+			"id": "trans_04_uphill_climb",
+			"index": 6,
+			"inventory": {
+				"bamboo_stick": 4,
+				"bicycle_wheel": 4,
+				"bucket": 1,
+				"old_fan": 2,
+				"slipper": 3,
+				"small_motor": 3,
+				"wooden_plank": 4
+			},
+			"par_cost": 78,
+			"par_time_s": 13.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_1",
+					"kind": "mango",
+					"mass": 1.2,
+					"pos": [
+						-6.6,
+						1.6
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 1822,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						6.8,
+						4.2
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "terracotta",
+					"pos": [
+						-7.0,
+						-0.5
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.0,
+						1.0
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						-0.4,
+						1.25
+					],
+					"rot_deg": 20.0,
+					"size": [
+						10.0,
+						0.9
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						6.4,
+						3.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.2,
+						1.0
+					]
+				}
+			],
+			"theme": "rooftop",
+			"time_limit_s": 30.0,
+			"title": "Charminar Hill Climb",
+			"unlocks_part": "umbrella",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"trans_05_flooded_street": {
+			"anchors": [],
+			"budget": 120,
+			"build_zones": [
+				{
+					"h": 6.8,
+					"w": 17.0,
+					"x": -1.0,
+					"y": 2.6
+				}
+			],
+			"category": "transportation",
+			"demo_blueprint": {},
+			"demo_caption": "A monsoon downpour flooded the street! Cross the water channel despite gusting rain.",
+			"description": "A monsoon downpour flooded the street! Cross the water channel despite gusting rain.",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Build a wide plastic-bottle pontoon boat with a fan, or bridge high above the water.",
+			"id": "trans_05_flooded_street",
+			"index": 7,
+			"inventory": {
+				"bamboo_stick": 8,
+				"bucket": 2,
+				"cardboard_sheet": 3,
+				"old_fan": 2,
+				"plastic_bottle": 6,
+				"rope": 4,
+				"umbrella": 2,
+				"wooden_plank": 5
+			},
+			"par_cost": 72,
+			"par_time_s": 15.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "parcel_1",
+					"kind": "parcel",
+					"mass": 1.2,
+					"pos": [
+						-6.2,
+						2.0
+					]
+				}
+			],
+			"rain_enabled": true,
+			"seed": 1959,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.8,
+						1.6
+					],
+					"required_count": 1,
+					"size": [
+						2.6,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "cobble",
+					"pos": [
+						-8.0,
+						0.2
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.2,
+						1.2
+					]
+				},
+				{
+					"kind": "cobble",
+					"pos": [
+						-4.4,
+						-0.25
+					],
+					"rot_deg": -16.0,
+					"size": [
+						3.2,
+						0.55
+					]
+				},
+				{
+					"kind": "bed",
+					"pos": [
+						0.0,
+						-2.1
+					],
+					"rot_deg": 0.0,
+					"size": [
+						11.0,
+						0.9
+					]
+				},
+				{
+					"kind": "cobble",
+					"pos": [
+						4.4,
+						-0.25
+					],
+					"rot_deg": 16.0,
+					"size": [
+						3.2,
+						0.55
+					]
+				},
+				{
+					"kind": "cobble",
+					"pos": [
+						8.0,
+						0.2
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.2,
+						1.2
+					]
+				}
+			],
+			"theme": "monsoon_lane",
+			"time_limit_s": 34.0,
+			"title": "Flooded Monsoon Lane",
+			"unlocks_part": "pulley",
+			"water_zones": [
+				{
+					"pos": [
+						0.0,
+						-0.75
+					],
+					"size": [
+						10.4,
+						2.0
+					]
+				}
+			],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				-2.2,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"trans_06_twin_mangoes": {
+			"anchors": [],
+			"budget": 140,
+			"build_zones": [
+				{
+					"h": 6.5,
+					"w": 17.5,
+					"x": 0.0,
+					"y": 2.6
+				}
+			],
+			"category": "transportation",
+			"demo_blueprint": {},
+			"demo_caption": "Deliver BOTH mangoes across the split river channels without losing either to the water.",
+			"description": "Deliver BOTH mangoes across the split river channels without losing either to the water.",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "A wide bucket barge or twin-span bamboo bridge carries both payloads smoothly.",
+			"id": "trans_06_twin_mangoes",
+			"index": 8,
+			"inventory": {
+				"bamboo_stick": 8,
+				"bicycle_wheel": 2,
+				"bucket": 2,
+				"old_fan": 2,
+				"plastic_bottle": 6,
+				"rope": 4,
+				"small_motor": 1,
+				"wooden_plank": 6
+			},
+			"par_cost": 88,
+			"par_time_s": 16.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_1",
+					"kind": "mango",
+					"mass": 1.0,
+					"pos": [
+						-6.2,
+						1.8
+					]
+				},
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_2",
+					"kind": "mango",
+					"mass": 1.0,
+					"pos": [
+						-5.2,
+						1.8
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 2096,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.6,
+						1.4
+					],
+					"required_count": 2,
+					"size": [
+						3.2,
+						2.2
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						-8.0,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.2,
+						1.2
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						-4.6,
+						-0.35
+					],
+					"rot_deg": -16.0,
+					"size": [
+						2.4,
+						0.5
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						0.0,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						2.4,
+						1.2
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						4.6,
+						-0.35
+					],
+					"rot_deg": 16.0,
+					"size": [
+						2.4,
+						0.5
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						8.0,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						5.2,
+						1.2
+					]
+				},
+				{
+					"kind": "bed",
+					"pos": [
+						0.0,
+						-2.2
+					],
+					"rot_deg": 0.0,
+					"size": [
+						16.0,
+						0.9
+					]
+				}
+			],
+			"theme": "village_ghat",
+			"time_limit_s": 36.0,
+			"title": "Double Mango Harvest",
+			"unlocks_part": "balloon",
+			"water_zones": [
+				{
+					"pos": [
+						-3.2,
+						-0.9
+					],
+					"size": [
+						4.0,
+						1.9
+					]
+				},
+				{
+					"pos": [
+						3.2,
+						-0.9
+					],
+					"size": [
+						4.0,
+						1.9
+					]
+				}
+			],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"trans_07_egg_cliff_drop": {
+			"anchors": [],
+			"budget": 105,
+			"build_zones": [
+				{
+					"h": 8.0,
+					"w": 16.0,
+					"x": -0.5,
+					"y": 3.5
+				}
+			],
+			"category": "transportation",
+			"demo_blueprint": {},
+			"demo_caption": "Lower the fragile egg safely from the high terrace down into the courtyard basket!",
+			"description": "Lower the fragile egg safely from the high terrace down into the courtyard basket!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Attach an umbrella canopy, festive balloons, or build a cushioned spring-and-chappal catcher below.",
+			"id": "trans_07_egg_cliff_drop",
+			"index": 9,
+			"inventory": {
+				"balloon": 4,
+				"bamboo_stick": 4,
+				"bucket": 1,
+				"cardboard_sheet": 3,
+				"rope": 4,
+				"slipper": 4,
+				"spring": 3,
+				"umbrella": 2,
+				"wooden_plank": 3
+			},
+			"par_cost": 58,
+			"par_time_s": 12.0,
+			"payloads": [
+				{
+					"fragile_impulse": 9.0,
+					"id": "egg_1",
+					"kind": "egg",
+					"mass": 0.75,
+					"pos": [
+						-6.5,
+						5.75
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 2233,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						4.8,
+						0.9
+					],
+					"required_count": 1,
+					"size": [
+						3.2,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "terracotta",
+					"pos": [
+						-6.0,
+						4.6
+					],
+					"rot_deg": -8.0,
+					"size": [
+						5.5,
+						0.9
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						4.8,
+						-0.4
+					],
+					"rot_deg": 0.0,
+					"size": [
+						9.5,
+						1.0
+					]
+				}
+			],
+			"theme": "rooftop",
+			"time_limit_s": 28.0,
+			"title": "Terrace Egg Parachute",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"trans_08_windy_ferry": {
+			"anchors": [
+				{
+					"id": "anchor_left",
+					"label": "Ghat Pole",
+					"pos": [
+						-5.2,
+						5.2
+					]
+				},
+				{
+					"id": "anchor_right",
+					"label": "Far Pole",
+					"pos": [
+						5.8,
+						5.2
+					]
+				}
+			],
+			"budget": 125,
+			"build_zones": [
+				{
+					"h": 6.8,
+					"w": 16.5,
+					"x": 0.0,
+					"y": 2.8
+				}
+			],
+			"category": "transportation",
+			"demo_blueprint": {},
+			"demo_caption": "Strong winds push backward over the ghat river. Power your mango vessel across!",
+			"description": "Strong winds push backward over the ghat river. Power your mango vessel across!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Pair buoyant bottles with an old fan or use the overhead anchor hooks for a pulley ropeway.",
+			"id": "trans_08_windy_ferry",
+			"index": 10,
+			"inventory": {
+				"bamboo_stick": 6,
+				"bucket": 2,
+				"old_fan": 3,
+				"plastic_bottle": 6,
+				"pulley": 2,
+				"rope": 4,
+				"small_motor": 2,
+				"wooden_plank": 4
+			},
+			"par_cost": 76,
+			"par_time_s": 15.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_1",
+					"kind": "mango",
+					"mass": 1.0,
+					"pos": [
+						-5.5,
+						1.8
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 2370,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.5,
+						1.5
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						-7.8,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						6.0,
+						1.2
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						-3.8,
+						-0.35
+					],
+					"rot_deg": -16.0,
+					"size": [
+						3.2,
+						0.55
+					]
+				},
+				{
+					"kind": "bed",
+					"pos": [
+						0.0,
+						-2.3
+					],
+					"rot_deg": 0.0,
+					"size": [
+						10.0,
+						1.0
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						3.8,
+						-0.35
+					],
+					"rot_deg": 16.0,
+					"size": [
+						3.2,
+						0.55
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						7.8,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						6.0,
+						1.2
+					]
+				}
+			],
+			"theme": "village_ghat",
+			"time_limit_s": 32.0,
+			"title": "Crosswind River Ferry",
+			"unlocks_part": "",
+			"water_zones": [
+				{
+					"pos": [
+						0.0,
+						-0.85
+					],
+					"size": [
+						8.6,
+						2.1
+					]
+				}
+			],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				-4.5,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"trans_09_rail_gap_courier": {
+			"anchors": [],
+			"budget": 135,
+			"build_zones": [
+				{
+					"h": 7.0,
+					"w": 16.5,
+					"x": -0.5,
+					"y": 3.0
+				}
+			],
+			"category": "transportation",
+			"demo_blueprint": {},
+			"demo_caption": "A broken viaduct leaves a 4.5m drop gap. Launch, bridge, or glide the fragile parcel across!",
+			"description": "A broken viaduct leaves a 4.5m drop gap. Launch, bridge, or glide the fragile parcel across!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Bridge with bamboo triangles, or use balloons + fan thrust to fly over the drop.",
+			"id": "trans_09_rail_gap_courier",
+			"index": 11,
+			"inventory": {
+				"balloon": 3,
+				"bamboo_stick": 8,
+				"bicycle_wheel": 4,
+				"old_fan": 2,
+				"rope": 4,
+				"rubber_band": 3,
+				"small_motor": 2,
+				"wooden_plank": 5
+			},
+			"par_cost": 82,
+			"par_time_s": 14.0,
+			"payloads": [
+				{
+					"fragile_impulse": 14.0,
+					"id": "parcel_1",
+					"kind": "parcel",
+					"mass": 1.1,
+					"pos": [
+						-6.2,
+						2.4
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 2507,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.2,
+						1.7
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "stone",
+					"pos": [
+						-7.0,
+						0.8
+					],
+					"rot_deg": 0.0,
+					"size": [
+						6.0,
+						1.0
+					]
+				},
+				{
+					"kind": "stone",
+					"pos": [
+						6.5,
+						0.4
+					],
+					"rot_deg": 0.0,
+					"size": [
+						6.5,
+						1.0
+					]
+				}
+			],
+			"theme": "railway_arch",
+			"time_limit_s": 32.0,
+			"title": "Junction Courier Leap",
+			"unlocks_part": "",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"trans_10_grand_relay": {
+			"anchors": [],
+			"budget": 145,
+			"build_zones": [
+				{
+					"h": 5.0,
+					"w": 6.5,
+					"x": -5.5,
+					"y": 2.8
+				}
+			],
+			"category": "transportation",
+			"demo_blueprint": {},
+			"demo_caption": "Navigate an obstacle course: rolling ramp into a water basin and up to the prize stage!",
+			"description": "Navigate an obstacle course: rolling ramp into a water basin and up to the prize stage!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Combine wheels + plastic bottles so your vehicle rolls on land and floats across the basin.",
+			"id": "trans_10_grand_relay",
+			"index": 12,
+			"inventory": {
+				"bamboo_stick": 6,
+				"bicycle_wheel": 4,
+				"bucket": 1,
+				"old_fan": 2,
+				"plastic_bottle": 4,
+				"slipper": 2,
+				"small_motor": 2,
+				"wooden_plank": 5
+			},
+			"par_cost": 90,
+			"par_time_s": 18.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_1",
+					"kind": "mango",
+					"mass": 1.0,
+					"pos": [
+						-7.0,
+						2.4
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 2644,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						7.8,
+						1.8
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.2
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "wood",
+					"pos": [
+						-7.8,
+						0.8
+					],
+					"rot_deg": -6.0,
+					"size": [
+						5.5,
+						1.0
+					]
+				},
+				{
+					"kind": "bed",
+					"pos": [
+						0.0,
+						-2.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						7.0,
+						0.9
+					]
+				},
+				{
+					"kind": "wood",
+					"pos": [
+						6.8,
+						0.2
+					],
+					"rot_deg": 6.0,
+					"size": [
+						6.8,
+						1.0
+					]
+				}
+			],
+			"theme": "science_fair",
+			"time_limit_s": 38.0,
+			"title": "Bazaar Relay Run",
+			"unlocks_part": "",
+			"water_zones": [
+				{
+					"pos": [
+						-0.4,
+						-0.75
+					],
+					"size": [
+						6.2,
+						1.8
+					]
+				}
+			],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"tut_01_mango_ramp": {
+			"anchors": [
+				{
+					"id": "anchor_left",
+					"label": "Left Terrace Edge",
+					"pos": [
+						-2.18,
+						1.38
+					]
+				},
+				{
+					"id": "anchor_right",
+					"label": "Far Terrace Edge",
+					"pos": [
+						1.7,
+						0.65
+					]
+				}
+			],
+			"budget": 65,
+			"build_zones": [
+				{
+					"h": 6.0,
+					"w": 15.0,
+					"x": -0.5,
+					"y": 2.4
+				}
+			],
+			"category": "tutorial",
+			"demo_blueprint": {
+				"links": [],
+				"parts": [
+					{
+						"id": "d1",
+						"param": 1.0,
+						"pos": [
+							-1.12,
+							1.18
+						],
+						"rot_deg": -11.0,
+						"type": "wooden_plank"
+					},
+					{
+						"id": "d2",
+						"param": 1.0,
+						"pos": [
+							0.65,
+							0.84
+						],
+						"rot_deg": -10.0,
+						"type": "wooden_plank"
+					}
+				]
+			},
+			"demo_caption": "Demo: Two angled planks carry the mango straight across.",
+			"description": "Guide the ripe Alphonso mango across the courtyard gap into the basket using planks and bamboo.",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Bridge the gap with angled wooden planks or bounce it off a slipper!",
+			"id": "tut_01_mango_ramp",
+			"index": 1,
+			"inventory": {
+				"bamboo_stick": 4,
+				"rope": 2,
+				"slipper": 2,
+				"wooden_plank": 4
+			},
+			"par_cost": 36,
+			"par_time_s": 9.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "mango_1",
+					"kind": "mango",
+					"mass": 1.1,
+					"pos": [
+						-6.6,
+						2.7
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 1137,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						5.2,
+						1.4
+					],
+					"required_count": 1,
+					"size": [
+						3.2,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "terracotta",
+					"pos": [
+						-5.1,
+						1.45
+					],
+					"rot_deg": -8.0,
+					"size": [
+						5.6,
+						1.0
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						5.0,
+						0.2
+					],
+					"rot_deg": 0.0,
+					"size": [
+						6.4,
+						1.0
+					]
+				},
+				{
+					"kind": "ground",
+					"pos": [
+						-1.0,
+						-2.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						22.0,
+						1.0
+					]
+				}
+			],
+			"theme": "rooftop",
+			"time_limit_s": 22.0,
+			"title": "First Jugaad: Roll the Mango",
+			"unlocks_part": "bicycle_wheel",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		},
+		"tut_02_motor_cart": {
+			"anchors": [],
+			"budget": 95,
+			"build_zones": [
+				{
+					"h": 4.5,
+					"w": 6.0,
+					"x": -5.4,
+					"y": 2.3
+				}
+			],
+			"category": "tutorial",
+			"demo_blueprint": {
+				"links": [],
+				"parts": [
+					{
+						"id": "d1",
+						"param": 1.0,
+						"pos": [
+							-5.2,
+							1.32
+						],
+						"rot_deg": 0.0,
+						"type": "wooden_plank"
+					},
+					{
+						"id": "d2",
+						"param": 10.0,
+						"pos": [
+							-6.1,
+							1.02
+						],
+						"rot_deg": 0.0,
+						"type": "bicycle_wheel"
+					},
+					{
+						"id": "d3",
+						"param": 10.0,
+						"pos": [
+							-4.3,
+							1.02
+						],
+						"rot_deg": 0.0,
+						"type": "bicycle_wheel"
+					},
+					{
+						"id": "d4",
+						"param": 80.0,
+						"pos": [
+							-5.74,
+							1.0
+						],
+						"rot_deg": 0.0,
+						"type": "small_motor"
+					},
+					{
+						"id": "d5",
+						"param": 1.0,
+						"pos": [
+							-6.2,
+							1.92
+						],
+						"rot_deg": 90.0,
+						"type": "bamboo_stick"
+					},
+					{
+						"id": "d6",
+						"param": 1.0,
+						"pos": [
+							-4.2,
+							1.92
+						],
+						"rot_deg": 90.0,
+						"type": "bamboo_stick"
+					}
+				]
+			},
+			"demo_caption": "Demo: A two-wheel motorized chassis climbs the slope with cargo.",
+			"description": "Deliver the parcel uphill onto the terrace stall. Attach wheels and a small motor, or push with ropes!",
+			"gravity_scale": 1.0,
+			"hazards": [],
+			"hint": "Place a plank chassis, snap two bicycle wheels, add a small motor, and set positive RPM.",
+			"id": "tut_02_motor_cart",
+			"index": 2,
+			"inventory": {
+				"bamboo_stick": 4,
+				"bicycle_wheel": 4,
+				"bucket": 1,
+				"hinge": 2,
+				"slipper": 2,
+				"small_motor": 2,
+				"wooden_plank": 3
+			},
+			"par_cost": 62,
+			"par_time_s": 11.0,
+			"payloads": [
+				{
+					"fragile_impulse": 999.0,
+					"id": "parcel_1",
+					"kind": "parcel",
+					"mass": 1.3,
+					"pos": [
+						-5.2,
+						2.2
+					]
+				}
+			],
+			"rain_enabled": false,
+			"seed": 1274,
+			"targets": [
+				{
+					"id": "goal_1",
+					"kind": "goal_zone",
+					"pos": [
+						6.8,
+						2.5
+					],
+					"required_count": 1,
+					"size": [
+						2.8,
+						2.0
+					]
+				}
+			],
+			"terrain_blocks": [
+				{
+					"kind": "terracotta",
+					"pos": [
+						-5.8,
+						0.0
+					],
+					"rot_deg": 0.0,
+					"size": [
+						6.5,
+						1.0
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						0.8,
+						0.65
+					],
+					"rot_deg": 10.0,
+					"size": [
+						7.5,
+						0.9
+					]
+				},
+				{
+					"kind": "terracotta",
+					"pos": [
+						6.4,
+						1.3
+					],
+					"rot_deg": 0.0,
+					"size": [
+						4.5,
+						1.0
+					]
+				}
+			],
+			"theme": "rooftop",
+			"time_limit_s": 26.0,
+			"title": "Chai Cart Express",
+			"unlocks_part": "cardboard_sheet",
+			"water_zones": [],
+			"win_condition": "deliver_payload",
+			"wind_force": [
+				0.0,
+				0.0
+			],
+			"wind_gust": false
+		}
+	},
+	"components": {
+		"balloon": {
+			"accent_color": [
+				0.98,
+				0.92,
+				0.82
+			],
+			"bounce": 0.65,
+			"buoyancy": 2.4,
+			"category": "buoyancy",
+			"cost": 10,
+			"default_param": 1.0,
+			"description": "Steady upward lift for cranes and gliders. Pops instantly against sharp hazards!",
+			"drag_area": 0.9,
+			"durability": 18.0,
+			"elasticity": 0.4,
+			"friction": 0.25,
+			"hindi_hint": "Gubbara",
+			"id": "balloon",
+			"is_cylinder": true,
+			"is_link": false,
+			"lift": 24.0,
+			"mass": 0.12,
+			"name": "Festive Balloon",
+			"param_label": "Lift Force",
+			"param_max": 1.5,
+			"param_min": 0.5,
+			"primary_color": [
+				0.94,
+				0.28,
+				0.48
+			],
+			"shape_cue": "LIFT",
+			"size": [
+				0.86,
+				0.96,
+				0.86
+			],
+			"snap_points": [
+				[
+					0.0,
+					-0.44
+				]
+			],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 5,
+			"z_lane": 0
+		},
+		"bamboo_stick": {
+			"accent_color": [
+				0.46,
+				0.56,
+				0.26
+			],
+			"bounce": 0.12,
+			"buoyancy": 1.45,
+			"category": "structure",
+			"cost": 8,
+			"default_param": 1.0,
+			"description": "Light, stiff, and floats cleanly. Great for frames, bridges, and catapult arms.",
+			"drag_area": 0.35,
+			"durability": 78.0,
+			"elasticity": 0.15,
+			"friction": 0.55,
+			"hindi_hint": "Baans",
+			"id": "bamboo_stick",
+			"is_cylinder": false,
+			"is_link": false,
+			"lift": 0.0,
+			"mass": 1.1,
+			"name": "Bamboo Stick",
+			"param_label": "",
+			"param_max": 1.0,
+			"param_min": 1.0,
+			"primary_color": [
+				0.78,
+				0.65,
+				0.31
+			],
+			"shape_cue": "BAR",
+			"size": [
+				1.8,
+				0.18,
+				0.24
+			],
+			"snap_points": [
+				[
+					-0.82,
+					0.0
+				],
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.82,
+					0.0
+				]
+			],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 0,
+			"z_lane": 0
+		},
+		"bicycle_wheel": {
+			"accent_color": [
+				0.85,
+				0.86,
+				0.88
+			],
+			"bounce": 0.25,
+			"buoyancy": 0.7,
+			"category": "motion",
+			"cost": 16,
+			"default_param": 0.0,
+			"description": "High-grip rubber wheel on an axle lane. Rolls smoothly and accepts motor drive.",
+			"drag_area": 0.25,
+			"durability": 130.0,
+			"elasticity": 0.2,
+			"friction": 1.35,
+			"hindi_hint": "Pahiya",
+			"id": "bicycle_wheel",
+			"is_cylinder": true,
+			"is_link": false,
+			"lift": 0.0,
+			"mass": 1.35,
+			"name": "Bicycle Wheel",
+			"param_label": "Drive Speed",
+			"param_max": 14.0,
+			"param_min": -14.0,
+			"primary_color": [
+				0.16,
+				0.18,
+				0.22
+			],
+			"shape_cue": "WHEEL",
+			"size": [
+				0.9,
+				0.9,
+				0.18
+			],
+			"snap_points": [
+				[
+					0.0,
+					0.0
+				]
+			],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 1,
+			"z_lane": 1
+		},
+		"bucket": {
+			"accent_color": [
+				0.95,
+				0.86,
+				0.72
+			],
+			"bounce": 0.15,
+			"buoyancy": 1.55,
+			"category": "utility",
+			"cost": 15,
+			"default_param": 1.0,
+			"description": "Sturdy cradle that holds mangoes, fragile eggs, parcels, or scoops water!",
+			"drag_area": 0.65,
+			"durability": 115.0,
+			"elasticity": 0.12,
+			"friction": 0.7,
+			"hindi_hint": "Balti",
+			"id": "bucket",
+			"is_cylinder": false,
+			"is_link": false,
+			"lift": 0.0,
+			"mass": 1.1,
+			"name": "Plastic Bucket",
+			"param_label": "",
+			"param_max": 1.0,
+			"param_min": 1.0,
+			"primary_color": [
+				0.88,
+				0.36,
+				0.22
+			],
+			"shape_cue": "CARGO",
+			"size": [
+				0.92,
+				0.78,
+				0.66
+			],
+			"snap_points": [
+				[
+					-0.42,
+					-0.32
+				],
+				[
+					0.0,
+					-0.36
+				],
+				[
+					0.42,
+					-0.32
+				],
+				[
+					-0.42,
+					0.32
+				],
+				[
+					0.42,
+					0.32
+				]
+			],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 0,
+			"z_lane": 0
+		},
+		"cardboard_sheet": {
+			"accent_color": [
+				0.58,
+				0.42,
+				0.26
+			],
+			"bounce": 0.05,
+			"buoyancy": 0.45,
+			"category": "structure",
+			"cost": 5,
+			"default_param": 1.0,
+			"description": "Feather-light flap or glider fin. Fragile when soaked or slammed.",
+			"drag_area": 1.85,
+			"durability": 32.0,
+			"elasticity": 0.05,
+			"friction": 0.62,
+			"hindi_hint": "Gatta",
+			"id": "cardboard_sheet",
+			"is_cylinder": false,
+			"is_link": false,
+			"lift": 0.0,
+			"mass": 0.45,
+			"name": "Cardboard Sheet",
+			"param_label": "",
+			"param_max": 1.0,
+			"param_min": 1.0,
+			"primary_color": [
+				0.74,
+				0.56,
+				0.36
+			],
+			"shape_cue": "WING",
+			"size": [
+				1.8,
+				0.12,
+				0.42
+			],
+			"snap_points": [
+				[
+					-0.8,
+					0.0
+				],
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.8,
+					0.0
+				]
+			],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 2,
+			"z_lane": 0
+		},
+		"hinge": {
+			"accent_color": [
+				0.54,
+				0.39,
+				0.14
+			],
+			"bounce": 0.1,
+			"buoyancy": 0.2,
+			"category": "connector",
+			"cost": 11,
+			"default_param": 0.0,
+			"description": "Rotational pivot joint linking two parts. Can optionally apply gentle servo torque.",
+			"drag_area": 0.1,
+			"durability": 145.0,
+			"elasticity": 0.05,
+			"friction": 0.45,
+			"hindi_hint": "Kabza",
+			"id": "hinge",
+			"is_cylinder": true,
+			"is_link": false,
+			"lift": 0.0,
+			"mass": 0.35,
+			"name": "Brass Hinge",
+			"param_label": "Pivot Drive",
+			"param_max": 1.0,
+			"param_min": -1.0,
+			"primary_color": [
+				0.84,
+				0.66,
+				0.24
+			],
+			"shape_cue": "PIVOT",
+			"size": [
+				0.34,
+				0.34,
+				0.28
+			],
+			"snap_points": [
+				[
+					0.0,
+					0.0
+				]
+			],
+			"thrust": 0.0,
+			"torque": 16.0,
+			"unlock_index": 1,
+			"z_lane": 0
+		},
+		"old_fan": {
+			"accent_color": [
+				0.92,
+				0.88,
+				0.76
+			],
+			"bounce": 0.12,
+			"buoyancy": 0.3,
+			"category": "motion",
+			"cost": 20,
+			"default_param": 1.0,
+			"description": "Repurposed table fan generating steady directional airflow thrust.",
+			"drag_area": 0.55,
+			"durability": 82.0,
+			"elasticity": 0.05,
+			"friction": 0.55,
+			"hindi_hint": "Pankha",
+			"id": "old_fan",
+			"is_cylinder": true,
+			"is_link": false,
+			"lift": 0.0,
+			"mass": 1.2,
+			"name": "Old Table Fan",
+			"param_label": "Fan Power",
+			"param_max": 1.6,
+			"param_min": 0.2,
+			"primary_color": [
+				0.22,
+				0.62,
+				0.58
+			],
+			"shape_cue": "THRUST",
+			"size": [
+				0.64,
+				0.64,
+				0.36
+			],
+			"snap_points": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					-0.26,
+					0.0
+				]
+			],
+			"thrust": 28.0,
+			"torque": 0.0,
+			"unlock_index": 3,
+			"z_lane": 0
+		},
+		"plastic_bottle": {
+			"accent_color": [
+				0.92,
+				0.32,
+				0.22
+			],
+			"bounce": 0.46,
+			"buoyancy": 4.2,
+			"category": "buoyancy",
+			"cost": 7,
+			"default_param": 1.0,
+			"description": "Sealed air-pocket pontoon with huge buoyancy and playful bounce.",
+			"drag_area": 0.4,
+			"durability": 68.0,
+			"elasticity": 0.25,
+			"friction": 0.32,
+			"hindi_hint": "Botal",
+			"id": "plastic_bottle",
+			"is_cylinder": true,
+			"is_link": false,
+			"lift": 0.0,
+			"mass": 0.35,
+			"name": "Plastic Bottle",
+			"param_label": "",
+			"param_max": 1.0,
+			"param_min": 1.0,
+			"primary_color": [
+				0.24,
+				0.72,
+				0.88
+			],
+			"shape_cue": "FLOAT",
+			"size": [
+				0.92,
+				0.42,
+				0.42
+			],
+			"snap_points": [
+				[
+					-0.36,
+					0.0
+				],
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.36,
+					0.0
+				]
+			],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 0,
+			"z_lane": 0
+		},
+		"pulley": {
+			"accent_color": [
+				0.85,
+				0.67,
+				0.28
+			],
+			"bounce": 0.15,
+			"buoyancy": 0.35,
+			"category": "motion",
+			"cost": 13,
+			"default_param": 0.0,
+			"description": "Free-spinning grooved pulley for cranes, counterweights, and ropeways.",
+			"drag_area": 0.2,
+			"durability": 135.0,
+			"elasticity": 0.1,
+			"friction": 0.25,
+			"hindi_hint": "Ghirni",
+			"id": "pulley",
+			"is_cylinder": true,
+			"is_link": false,
+			"lift": 0.0,
+			"mass": 0.85,
+			"name": "Well Pulley",
+			"param_label": "Winch Assist",
+			"param_max": 1.0,
+			"param_min": -1.0,
+			"primary_color": [
+				0.68,
+				0.5,
+				0.26
+			],
+			"shape_cue": "HOIST",
+			"size": [
+				0.68,
+				0.68,
+				0.22
+			],
+			"snap_points": [
+				[
+					0.0,
+					0.0
+				]
+			],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 4,
+			"z_lane": 1
+		},
+		"rope": {
+			"accent_color": [
+				0.54,
+				0.4,
+				0.24
+			],
+			"bounce": 0.02,
+			"buoyancy": 0.8,
+			"category": "connector",
+			"cost": 6,
+			"default_param": 1.0,
+			"description": "Tension-only rope connecting two points. Supports suspension bridges and hoists.",
+			"drag_area": 0.05,
+			"durability": 92.0,
+			"elasticity": 0.04,
+			"friction": 0.8,
+			"hindi_hint": "Rassi",
+			"id": "rope",
+			"is_cylinder": false,
+			"is_link": true,
+			"lift": 0.0,
+			"mass": 0.18,
+			"name": "Jute Rope",
+			"param_label": "Slack Ratio",
+			"param_max": 1.35,
+			"param_min": 0.75,
+			"primary_color": [
+				0.76,
+				0.62,
+				0.4
+			],
+			"shape_cue": "TETHER",
+			"size": [
+				0.1,
+				0.1,
+				0.1
+			],
+			"snap_points": [],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 0,
+			"z_lane": 0
+		},
+		"rubber_band": {
+			"accent_color": [
+				0.96,
+				0.78,
+				0.24
+			],
+			"bounce": 0.4,
+			"buoyancy": 0.6,
+			"category": "connector",
+			"cost": 9,
+			"default_param": 1.25,
+			"description": "High-stretch elastic band. Ideal for slingshots, tension arms, and shock mounts.",
+			"drag_area": 0.05,
+			"durability": 78.0,
+			"elasticity": 1.0,
+			"friction": 0.9,
+			"hindi_hint": "Rabad",
+			"id": "rubber_band",
+			"is_cylinder": false,
+			"is_link": true,
+			"lift": 0.0,
+			"mass": 0.12,
+			"name": "Rubber Band",
+			"param_label": "Band Tension",
+			"param_max": 2.2,
+			"param_min": 0.5,
+			"primary_color": [
+				0.88,
+				0.28,
+				0.26
+			],
+			"shape_cue": "SLING",
+			"size": [
+				0.1,
+				0.1,
+				0.1
+			],
+			"snap_points": [],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 2,
+			"z_lane": 0
+		},
+		"slipper": {
+			"accent_color": [
+				0.96,
+				0.88,
+				0.22
+			],
+			"bounce": 0.84,
+			"category": "utility",
+			"cost": 8,
+			"default_param": 1.0,
+			"description": "High-traction shock cushion & bouncy rubber chappal. Absorbs impact shock for eggs.",
+			"drag_area": 0.3,
+			"durability": 175.0,
+			"elasticity": 0.75,
+			"friction": 1.55,
+			"hindi_hint": "Chappal",
+			"id": "slipper",
+			"is_cylinder": false,
+			"is_link": false,
+			"lift": 0.0,
+			"mass": 0.55,
+			"name": "Rubber Chappal",
+			"param_label": "",
+			"param_max": 1.0,
+			"param_min": 1.0,
+			"primary_color": [
+				0.18,
+				0.68,
+				0.44
+			],
+			"shape_cue": "BUMP",
+			"size": [
+				0.82,
+				0.24,
+				0.38
+			],
+			"snap_points": [
+				[
+					-0.32,
+					0.0
+				],
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.32,
+					0.0
+				]
+			],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 1,
+			"z_lane": 0
+		},
+		"small_motor": {
+			"accent_color": [
+				0.96,
+				0.65,
+				0.18
+			],
+			"bounce": 0.1,
+			"buoyancy": 0.2,
+			"category": "motion",
+			"cost": 22,
+			"default_param": 120.0,
+			"description": "Compact electric motor hub. Drives nearby axles and fans with tunable RPM.",
+			"drag_area": 0.2,
+			"durability": 100.0,
+			"elasticity": 0.05,
+			"friction": 0.65,
+			"hindi_hint": "Motor",
+			"id": "small_motor",
+			"is_cylinder": true,
+			"is_link": false,
+			"lift": 0.0,
+			"mass": 1.25,
+			"name": "Small Motor",
+			"param_label": "Target RPM",
+			"param_max": 220.0,
+			"param_min": -220.0,
+			"primary_color": [
+				0.22,
+				0.45,
+				0.72
+			],
+			"shape_cue": "DRIVE",
+			"size": [
+				0.56,
+				0.56,
+				0.38
+			],
+			"snap_points": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					-0.24,
+					0.0
+				],
+				[
+					0.24,
+					0.0
+				]
+			],
+			"thrust": 0.0,
+			"torque": 34.0,
+			"unlock_index": 1,
+			"z_lane": 0
+		},
+		"spring": {
+			"accent_color": [
+				0.94,
+				0.56,
+				0.18
+			],
+			"bounce": 0.55,
+			"buoyancy": 0.15,
+			"category": "connector",
+			"cost": 14,
+			"default_param": 1.3,
+			"description": "Two-way steel shock absorber & coil strut that cushions drops and stores rebound energy.",
+			"drag_area": 0.08,
+			"durability": 140.0,
+			"elasticity": 1.4,
+			"friction": 0.5,
+			"hindi_hint": "Kamaani",
+			"id": "spring",
+			"is_cylinder": false,
+			"is_link": true,
+			"lift": 0.0,
+			"mass": 0.65,
+			"name": "Coil Spring",
+			"param_label": "Stiffness",
+			"param_max": 2.4,
+			"param_min": 0.6,
+			"primary_color": [
+				0.72,
+				0.75,
+				0.8
+			],
+			"shape_cue": "COIL",
+			"size": [
+				0.16,
+				0.16,
+				0.16
+			],
+			"snap_points": [],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 3,
+			"z_lane": 0
+		},
+		"umbrella": {
+			"accent_color": [
+				0.96,
+				0.76,
+				0.18
+			],
+			"bounce": 0.22,
+			"buoyancy": 0.9,
+			"category": "utility",
+			"cost": 14,
+			"default_param": 1.0,
+			"description": "High air-drag parachute canopy and debris shield against monsoon rain.",
+			"drag_area": 3.4,
+			"durability": 72.0,
+			"elasticity": 0.25,
+			"friction": 0.45,
+			"hindi_hint": "Chhatri",
+			"id": "umbrella",
+			"is_cylinder": false,
+			"is_link": false,
+			"lift": 0.0,
+			"mass": 0.7,
+			"name": "Monsoon Umbrella",
+			"param_label": "",
+			"param_max": 1.0,
+			"param_min": 1.0,
+			"primary_color": [
+				0.16,
+				0.46,
+				0.78
+			],
+			"shape_cue": "CANOPY",
+			"size": [
+				1.5,
+				0.56,
+				0.8
+			],
+			"snap_points": [
+				[
+					0.0,
+					-0.24
+				],
+				[
+					-0.55,
+					-0.05
+				],
+				[
+					0.55,
+					-0.05
+				]
+			],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 4,
+			"z_lane": 0
+		},
+		"wooden_plank": {
+			"accent_color": [
+				0.42,
+				0.25,
+				0.14
+			],
+			"bounce": 0.08,
+			"buoyancy": 1.28,
+			"category": "structure",
+			"cost": 14,
+			"default_param": 1.0,
+			"description": "Heavy, durable deck board with solid grip for vehicles, ramps, and spans.",
+			"drag_area": 0.45,
+			"durability": 125.0,
+			"elasticity": 0.08,
+			"friction": 0.78,
+			"hindi_hint": "Patta",
+			"id": "wooden_plank",
+			"is_cylinder": false,
+			"is_link": false,
+			"lift": 0.0,
+			"mass": 2.2,
+			"name": "Wooden Plank",
+			"param_label": "",
+			"param_max": 1.0,
+			"param_min": 1.0,
+			"primary_color": [
+				0.62,
+				0.39,
+				0.22
+			],
+			"shape_cue": "DECK",
+			"size": [
+				2.4,
+				0.2,
+				0.44
+			],
+			"snap_points": [
+				[
+					-1.08,
+					0.0
+				],
+				[
+					-0.54,
+					0.0
+				],
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.54,
+					0.0
+				],
+				[
+					1.08,
+					0.0
+				]
+			],
+			"thrust": 0.0,
+			"torque": 0.0,
+			"unlock_index": 0,
+			"z_lane": 0
+		}
+	},
+	"ordered_challenge_ids": [
+		"tut_01_mango_ramp",
+		"tut_02_motor_cart",
+		"trans_01_mango_river",
+		"trans_02_fragile_egg",
+		"trans_03_broken_parcel",
+		"trans_04_uphill_climb",
+		"trans_05_flooded_street",
+		"trans_06_twin_mangoes",
+		"trans_07_egg_cliff_drop",
+		"trans_08_windy_ferry",
+		"trans_09_rail_gap_courier",
+		"trans_10_grand_relay",
+		"const_01_bamboo_span",
+		"const_02_slope_climber",
+		"const_03_wind_tower",
+		"const_04_floating_platform",
+		"const_05_suspension_rope",
+		"const_06_cantilever_balcony",
+		"const_07_arch_support",
+		"const_08_tall_beacon",
+		"const_09_aquatic_dock",
+		"const_10_monsoon_overpass",
+		"mech_01_catapult_target",
+		"mech_02_water_transfer",
+		"mech_03_heavy_lift",
+		"mech_04_chain_reaction",
+		"mech_05_fan_glider",
+		"mech_06_seesaw_launcher",
+		"mech_07_water_wheel",
+		"mech_08_twin_switch",
+		"mech_09_crane_swing",
+		"mech_10_trebuchet",
+		"surv_01_debris_shelter",
+		"surv_02_monsoon_gust",
+		"surv_03_spike_gauntlet",
+		"surv_04_balance_beam",
+		"surv_05_rain_and_wind",
+		"surv_06_boulder_barrage",
+		"surv_07_moving_raft_storm",
+		"surv_08_balloon_sky_shield",
+		"surv_09_earthquake_jolt",
+		"surv_10_grand_jugaad_finale"
+	],
+	"ruleset_version": "jugaad-v1.0"
+}

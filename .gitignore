@@ -1,0 +1,31 @@
+# Godot 4.7
+godot/.godot/
+godot/.godot/export_credentials.cfg
+godot/build/
+godot/android/build/
+godot/android/build/build/
+godot/android/build/.gradle/
+
+# Node / Backend
+server/node_modules/
+server/dist/
+server/data/*.sqlite*
+server/data/*.db*
+
+# Secrets & Keystores
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+export_credentials.cfg
+
+# Build & Test Outputs
+build/
+dist/
+test-results/
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

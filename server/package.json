@@ -1,0 +1,21 @@
+{
+  "name": "jugaad-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').copyFileSync('src/generated_catalog.json','dist/generated_catalog.json')\"",
+    "start": "node dist/index.js",
+    "dev": "node --watch src/index.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "ws": "^8.18.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
