@@ -136,6 +136,14 @@ func fetch_room_state(room_id: String) -> Dictionary:
 	return await request_json("GET", "/api/v1/rooms/%s" % room_id.uri_encode(), null, true)
 
 
+func fetch_room_replay(room_id: String, target_user_id: String) -> Dictionary:
+	return await request_json("GET", "/api/v1/rooms/%s/replays/%s" % [room_id.uri_encode(), target_user_id.uri_encode()], null, false)
+
+
+func fetch_leaderboard_replay(scope: String, entry_id: String) -> Dictionary:
+	return await request_json("GET", "/api/v1/leaderboards/%s/replays/%s" % [scope.uri_encode(), entry_id.uri_encode()], null, false)
+
+
 func list_workshop(query: String = "") -> Dictionary:
 	var suffix := "" if query.is_empty() else ("?q=" + query.uri_encode())
 	return await request_json("GET", "/api/v1/workshop" + suffix, null, false)

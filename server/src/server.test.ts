@@ -179,10 +179,22 @@ describe("JUGAAD Authoritative Backend Integration & Anti-Cheat Suite", () => {
     expect(loseRes.status).toBe(200);
     expect((loseRes.data.score_result as Record<string, unknown>).completed).toBe(false);
 
-    // Check seasonal leaderboard recorded verified winner
+    // Check seasonal leaderboard recorded verified winner & replay fetch works
     const lb = await api("GET", "/api/v1/leaderboards/seasonal");
     expect(lb.status).toBe(200);
-    expect((lb.data.entries as unknown[]).length).toBeGreaterThanOrEqual(1);
+    const entries = lb.data.entries as Array<Record<string, unknown>>;
+    expect(entries.length).toBeGreaterThanOrEqual(1);
+
+    const p1Uid = String((rm.data.players as Array<Record<string, unknown>>)[0].user_id);
+    const roomReplay = await api("GET", `/api/v1/rooms/${roomId}/replays/${p1Uid}`);
+    expect(roomReplay.status).toBe(200);
+    expect(roomReplay.data.ok).toBe(true);
+    expect(roomReplay.data.replay).toBeDefined();
+
+    const lbReplay = await api("GET", `/api/v1/leaderboards/seasonal/replays/${String(entries[0].id)}`);
+    expect(lbReplay.status).toBe(200);
+    expect(lbReplay.data.ok).toBe(true);
+    expect(lbReplay.data.blueprint).toBeDefined();
 
     ws1Reconnected.close();
   }, 45000);

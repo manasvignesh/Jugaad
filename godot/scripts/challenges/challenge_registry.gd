@@ -358,7 +358,7 @@ static func _build_all_challenges() -> Array[Dictionary]:
 	# ==================== CONSTRUCTION (10) ====================
 	list.append(_make(
 		13, "const_01_bamboo_span", "Ghat Bamboo Bridge", "construction", "village_ghat",
-		"Build a sturdy bridge across the 7m gorge so the heavy mango crate rolls safely across!",
+		"Build a sturdy bridge across the 7m gorge so the heavy mango rolls safely across!",
 		"Triangulate bamboo trusses or suspend planks from the bridge pylons using rope.",
 		ChallengeModel.WIN_BRIDGE_CROSS,
 		{"wooden_plank": 6, "bamboo_stick": 10, "rope": 6, "hinge": 4},
@@ -367,7 +367,7 @@ static func _build_all_challenges() -> Array[Dictionary]:
 			{"pos": [-7.6, 1.0], "size": [6.2, 1.2], "rot_deg": -8.0, "kind": "stone"},
 			{"pos": [7.6, 0.2], "size": [6.2, 1.2], "rot_deg": 0.0, "kind": "stone"}
 		],
-		[{"id": "cart_1", "kind": "heavy_crate", "pos": [-8.2, 2.4], "mass": 2.4, "fragile_impulse": 999.0}],
+		[{"id": "cart_1", "kind": "mango", "pos": [-8.2, 2.4], "mass": 2.4, "fragile_impulse": 999.0}],
 		[{"id": "goal_1", "kind": "goal_zone", "pos": [7.8, 1.6], "size": [3.0, 2.0], "required_count": 1}],
 		{
 			"anchors": [
@@ -440,10 +440,10 @@ static func _build_all_challenges() -> Array[Dictionary]:
 		{"wooden_plank": 5, "bamboo_stick": 6, "rope": 10, "hinge": 4},
 		140, 88, 12.0, 28.0,
 		[
-			{"pos": [-8.0, 1.0], "size": [5.5, 1.2], "rot_deg": -6.0, "kind": "stone"},
+			{"pos": [-8.0, 1.0], "size": [5.5, 1.2], "rot_deg": -9.0, "kind": "stone"},
 			{"pos": [8.0, 0.5], "size": [5.5, 1.2], "rot_deg": 0.0, "kind": "stone"}
 		],
-		[{"id": "parcel_1", "kind": "heavy_crate", "pos": [-8.2, 2.3], "mass": 2.0, "fragile_impulse": 999.0}],
+		[{"id": "parcel_1", "kind": "mango", "pos": [-8.2, 2.3], "mass": 2.0, "fragile_impulse": 999.0}],
 		[{"id": "goal_1", "kind": "goal_zone", "pos": [8.0, 1.9], "size": [2.8, 2.0], "required_count": 1}],
 		{
 			"anchors": [
@@ -469,7 +469,7 @@ static func _build_all_challenges() -> Array[Dictionary]:
 		],
 		[{"id": "mango_1", "kind": "mango", "pos": [-7.5, 2.6], "mass": 1.0, "fragile_impulse": 999.0}],
 		[{"id": "goal_1", "kind": "goal_zone", "pos": [6.8, 1.8], "size": [2.8, 2.0], "required_count": 1}],
-		{"anchors": [{"id": "anchor_chimney", "pos": [-8.5, 4.6], "label": "Chimney Pin"}], "build_zones": [{"x": -1.5, "y": 2.5, "w": 14.0, "h": 6.0}]}
+		{"anchors": [{"id": "anchor_chimney", "pos": [-6.2, 4.4], "label": "Chimney Pin"}], "build_zones": [{"x": -1.5, "y": 2.5, "w": 14.0, "h": 6.0}]}
 	))
 
 	list.append(_make(
@@ -529,11 +529,11 @@ static func _build_all_challenges() -> Array[Dictionary]:
 		{"wooden_plank": 6, "bamboo_stick": 10, "rope": 8, "pulley": 2, "bicycle_wheel": 2, "small_motor": 1},
 		155, 96, 14.0, 32.0,
 		[
-			{"pos": [-7.5, 1.2], "size": [5.5, 1.2], "rot_deg": -6.0, "kind": "cobble"},
+			{"pos": [-7.5, 1.2], "size": [5.5, 1.2], "rot_deg": -12.0, "kind": "cobble"},
 			{"pos": [0.0, -2.0], "size": [11.0, 0.9], "rot_deg": 0.0, "kind": "bed"},
 			{"pos": [7.5, 0.6], "size": [5.5, 1.2], "rot_deg": 0.0, "kind": "cobble"}
 		],
-		[{"id": "parcel_1", "kind": "heavy_crate", "pos": [-7.8, 2.5], "mass": 1.8, "fragile_impulse": 999.0}],
+		[{"id": "parcel_1", "kind": "mango", "pos": [-7.8, 2.5], "mass": 1.8, "fragile_impulse": 999.0}],
 		[{"id": "goal_1", "kind": "goal_zone", "pos": [7.8, 2.0], "size": [2.8, 2.0], "required_count": 1}],
 		{
 			"water_zones": [{"pos": [0.0, -0.8], "size": [9.4, 1.8]}],
@@ -677,7 +677,7 @@ static func _build_all_challenges() -> Array[Dictionary]:
 			{"id": "drop_5", "kind": "water_drop", "pos": [-3.1, 1.8], "mass": 0.35, "fragile_impulse": 999.0},
 			{"id": "drop_6", "kind": "water_drop", "pos": [-2.8, 1.5], "mass": 0.35, "fragile_impulse": 999.0}
 		],
-		[{"id": "canal_goal", "kind": "goal_zone", "pos": [5.8, 3.8], "size": [3.4, 2.2], "required_count": 4}],
+		[{"id": "canal_goal", "kind": "goal_zone", "pos": [5.3, 3.8], "size": [4.2, 2.2], "required_count": 4}],
 		{"anchors": [{"id": "anchor_wheel", "pos": [0.2, 2.6], "label": "Canal Axle"}], "build_zones": [{"x": 0.0, "y": 2.4, "w": 11.5, "h": 5.8}]}
 	))
 
@@ -714,9 +714,9 @@ static func _build_all_challenges() -> Array[Dictionary]:
 			{"pos": [0.0, 1.2], "size": [1.2, 3.2], "rot_deg": 0.0, "kind": "wood"},
 			{"pos": [6.2, 0.2], "size": [5.5, 1.0], "rot_deg": 0.0, "kind": "wood"}
 		],
-		[{"id": "parcel_1", "kind": "heavy_crate", "pos": [-5.2, 1.1], "mass": 2.2, "fragile_impulse": 999.0}],
+		[{"id": "parcel_1", "kind": "heavy_crate", "pos": [-4.6, 1.1], "mass": 2.2, "fragile_impulse": 999.0}],
 		[{"id": "goal_1", "kind": "goal_zone", "pos": [6.4, 1.5], "size": [2.8, 2.0], "required_count": 1}],
-		{"anchors": [{"id": "anchor_gantry", "pos": [0.0, 5.6], "label": "Gantry Hook"}], "build_zones": [{"x": 0.0, "y": 3.0, "w": 14.0, "h": 6.4}]}
+		{"anchors": [{"id": "anchor_gantry", "pos": [0.0, 4.9], "label": "Gantry Hook"}], "build_zones": [{"x": 0.0, "y": 3.0, "w": 14.0, "h": 6.4}]}
 	))
 
 	list.append(_make(
@@ -856,7 +856,9 @@ static func _build_all_challenges() -> Array[Dictionary]:
 		130, 80, 14.0, 32.0,
 		[
 			{"pos": [-7.8, 0.0], "size": [5.5, 1.2], "rot_deg": 0.0, "kind": "stone"},
+			{"pos": [-4.0, -0.35], "size": [3.2, 0.55], "rot_deg": -16.0, "kind": "stone"},
 			{"pos": [0.0, -2.3], "size": [11.0, 1.0], "rot_deg": 0.0, "kind": "bed"},
+			{"pos": [4.0, -0.35], "size": [3.2, 0.55], "rot_deg": 16.0, "kind": "stone"},
 			{"pos": [7.8, 0.0], "size": [5.5, 1.2], "rot_deg": 0.0, "kind": "stone"}
 		],
 		[{"id": "egg_1", "kind": "egg", "pos": [-5.8, 1.8], "mass": 0.8, "fragile_impulse": 10.5}],

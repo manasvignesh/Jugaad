@@ -35,8 +35,11 @@ func _ready() -> void:
 	GameState.status_toast.connect(_on_status_toast)
 	MobilePlatform.back_requested.connect(_on_back_requested)
 
-	# Background preview diorama on menu
-	workspace.setup_challenge(ChallengeRegistry.get_by_id("trans_01_mango_river"), BlueprintModel.create_empty("trans_01_mango_river"))
+	# Background preview diorama on menu: live sunlit terrace bridge showcase
+	var showcase_chal := ChallengeRegistry.get_by_id("tut_01_mango_ramp")
+	var showcase_bp := BlueprintModel.from_dict(showcase_chal.get("demo_blueprint", {})) if showcase_chal.has("demo_blueprint") else BlueprintModel.create_empty("tut_01_mango_ramp")
+	workspace.setup_challenge(showcase_chal, showcase_bp)
+	workspace.diorama.set_camera_view(Vector2(0.0, 2.3), 14.5)
 	AudioManager.play_music("music_workshop")
 	AudioManager.start_ambience()
 

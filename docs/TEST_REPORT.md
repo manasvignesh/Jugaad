@@ -18,6 +18,7 @@ All checks below were executed cleanly against the final committed repository st
 | Responsive UI Layout | `tests/test_ui_layout.gd` | **PASS** (`48 screens checked, 0 failed`) | `EXIT_UI=0` across `1920x1080`, `1600x720`, `1280x800`, `1024x768` |
 | GUI Player Journey | `tests/test_player_journey_gui.gd` | **PASS** (`19 passed, 0 failed`) | `EXIT_GUI=0` full end-to-end GUI input & replay verification |
 | Frame-Rate Determinism | `tests/rate_probe.gd` (`--fixed-fps 30` vs `144`) | **PASS** (`y=-8.222268` exact match) | Identical body position across 30Hz and 144Hz steps |
+| Full 42-Challenge Solvability | `tests/test_all_42_solvable.gd` | **PASS** (`42 passed, 0 failed, total=42`) | Budget-compliant physics solutions across all 42 campaign stages |
 | Direct Headless Verifier CLI | `scripts/headless/verify_submission.gd` | **PASS** (`EXIT_VERIFY=0`, `verified=true`) | `tut_01_mango_ramp` verified `score=2209`, `Jugaad Master`, `5.38s` |
 
 ---
@@ -25,7 +26,7 @@ All checks below were executed cleanly against the final committed repository st
 ## 2. Backend Integration & Catalog Consistency (`server/`)
 
 - **Catalog Export:** `scripts/headless/export_catalog_json.gd` -> `EXPORTED_CATALOG ok challenges=42 components=16` into `server/src/generated_catalog.json` & copied to `server/dist/generated_catalog.json`.
-- **TypeScript Build & Vitest Suite:** `npm run build` + `npm test` -> **PASS (`Test Files 1 passed, Tests 5 passed`, `25.07s`)**:
+- **TypeScript Build & Vitest Suite:** `npm run build` + `npm test` -> **PASS (`Test Files 1 passed, Tests 5 passed`, `25.17s`)**:
   - Health & ruleset version (`jugaad-v1.0`)
   - Rejected tampered/missing auth tokens (`401`)
   - Rejected mismatched rulesets, impossible part overlaps, out-of-bounds parts
@@ -39,12 +40,13 @@ All checks below were executed cleanly against the final committed repository st
 
 | Artifact | Path (gitignored `build/`) | Size | Verification |
 | --- | --- | --- | --- |
-| Debug Installable APK | `build/android/jugaad-debug.apk` | `164,560,616 bytes` | Built with Gradle (`EXIT_APK=0`), `apksigner.bat verify --print-certs` (`APKSIGNER_EXIT=0`), `aapt2 dump badging`: `package='com.manas.jugaad'`, `minSdkVersion='24'`, `targetSdkVersion='36'`, `compileSdkVersion='36'` |
-| Release Play AAB | `build/android/jugaad-release.aab` | `53,401,348 bytes` | Built with Gradle (`EXIT_AAB=0`), `jarsigner.exe -verify` (`jar verified.`, SHA-256 local verification key; publisher Play Upload keystore configured before Play Console upload) |
+| Debug Installable APK | `build/android/jugaad-debug.apk` | `247,120,829 bytes` | Built with Gradle (`EXIT=0`, `armeabi-v7a`, `arm64-v8a`, `x86_64`), `apksigner.bat verify` (`EXIT=0`) |
+| Release Play AAB | `build/android/jugaad-release.aab` | `53,421,830 bytes` | Built with Gradle (`EXIT=0`, `armeabi-v7a`, `arm64-v8a`), `jarsigner.exe -verify` (`jar verified.`) |
 
 ---
 
 ## 4. Visual & Audio QA Verification
 
-- **Rendered Screenshots & Video (`store/`):** Captured `01_main_menu.png`, `02_challenge_select.png`, `03_workspace_build.png`, `04_simulation_action.png`, `05_results_modal.png`, and `gameplay_preview.mp4` (`34 frames`, libx264); visually inspected all PNGs to confirm 3D materials, sky lighting, COM/joint/trajectory overlays, HUD legibility, and modal contrasts.
+- **Rendered Screenshots & Video (`build/verify_screens/`):** Captured `desktop_01_splash.png`, `desktop_02_main_menu.png`, `desktop_03_campaign.png`, `desktop_04_build_tut01.png`, `desktop_05_sim_trans01.png`, `desktop_06_victory_mech01.png`, and `jugaad_gameplay_showcase.mp4` (`264 frames`, `11.0s`, `1280x720`, `h264`); visually inspected all PNGs to confirm 3D materials, sky lighting, trajectory overlays, HUD legibility, and modal contrasts.
+- **Android 16 Emulator Note (`Medium_Phone_API_36`):** Booted AVD, but `adb` remained `unauthorized` (waiting on interactive USB debugging confirmation on the Play Store system image), so live emulator install/screencap was not completed in this run.
 - **Audio Assets (`ffmpeg` `volumedetect` across all 16 WAV files):** `max_volume` strictly `-19.9 dB` to `-1.5 dB` (zero digital clipping across music loops, ambience, and Foley SFX).

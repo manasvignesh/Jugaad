@@ -19,6 +19,7 @@ var param_slider: HSlider
 var stats_lbl: Label
 var del_links_btn: Button
 var snap_btn: Button
+var specs_btn: Button
 
 var palette_container: HBoxContainer
 var palette_buttons: Dictionary = {}
@@ -56,7 +57,7 @@ func _ready() -> void:
 	top_hbox.add_theme_constant_override("separation", 12)
 	top_panel.add_child(top_hbox)
 
-	var exit_btn := UiHelpers.make_button("← Exit", Vector2(105, 44))
+	var exit_btn := UiHelpers.make_button("← Exit", Vector2(96, 44))
 	exit_btn.pressed.connect(func() -> void:
 		workspace.sim.stop_simulation()
 		var gs := Services.game_state()
@@ -65,21 +66,37 @@ func _ready() -> void:
 	)
 	top_hbox.add_child(exit_btn)
 
-	top_title = UiHelpers.make_label("Challenge", 21, JugaadTheme.COL_MANGO, false)
+	top_title = UiHelpers.make_label("Challenge", 20, JugaadTheme.COL_MANGO, false)
 	top_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top_title.clip_text = true
+	top_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	top_hbox.add_child(top_title)
 
-	mode_lbl = UiHelpers.make_label("BUILD", 17, JugaadTheme.COL_SAFFRON, false)
+	mode_lbl = UiHelpers.make_label("BUILD", 16, JugaadTheme.COL_SAFFRON, false)
 	top_hbox.add_child(mode_lbl)
 
-	budget_lbl = UiHelpers.make_label("Cost: 0 / 100", 17, JugaadTheme.COL_CREAM, false)
+	budget_lbl = UiHelpers.make_label("Cost: 0 / 100", 16, JugaadTheme.COL_CREAM, false)
 	top_hbox.add_child(budget_lbl)
 
-	var demo_btn := UiHelpers.make_button("Demo", Vector2(96, 44))
+	var view_btn := UiHelpers.make_button("Reset View", Vector2(106, 44))
+	view_btn.pressed.connect(func() -> void: workspace.reset_camera_view())
+	top_hbox.add_child(view_btn)
+
+	specs_btn = UiHelpers.make_button("Specs:OFF", Vector2(100, 44))
+	specs_btn.pressed.connect(func() -> void:
+		var on := workspace.toggle_engineering_specs()
+		specs_btn.text = "Specs:ON" if on else "Specs:OFF"
+		_refresh_hud_counts()
+		if not workspace.selected_part_id.is_empty():
+			_on_selection_changed(workspace.selected_part_id, workspace.blueprint.find_part(workspace.selected_part_id))
+	)
+	top_hbox.add_child(specs_btn)
+
+	var demo_btn := UiHelpers.make_button("Demo", Vector2(82, 44))
 	demo_btn.pressed.connect(func() -> void: workspace.start_demo_preview())
 	top_hbox.add_child(demo_btn)
 
-	var hint_btn := UiHelpers.make_button("Hint", Vector2(90, 44))
+	var hint_btn := UiHelpers.make_button("Hint", Vector2(78, 44))
 	hint_btn.pressed.connect(func() -> void: hint_lbl.visible = not hint_lbl.visible)
 	top_hbox.add_child(hint_btn)
 
@@ -298,7 +315,10 @@ func _refresh_hud_counts() -> void:
 	var mass_kg := float(workspace.last_build_summary.get("total_mass", 0.0))
 	var j_cnt := (workspace.last_build_summary.get("connections", []) as Array).size()
 	var cost_txt := "Cost: %d" % cost if (is_instance_valid(Services.game_state()) and String(Services.game_state().active_mode) == "sandbox") else "Cost: %d / %d" % [cost, budget]
-	budget_lbl.text = "%s • %.1fkg • %d Joints" % [cost_txt, mass_kg, j_cnt]
+	if workspace.show_engineering_specs:
+		budget_lbl.text = "%s • %.1fkg • %d Joints" % [cost_txt, mass_kg, j_cnt]
+	else:
+		budget_lbl.text = cost_txt
 	var counts := workspace.blueprint.count_by_type()
 	var inv: Dictionary = workspace.challenge.get("inventory", {})
 	var is_sandbox: bool = is_instance_valid(Services.game_state()) and String(Services.game_state().active_mode) == "sandbox"
@@ -323,11 +343,14 @@ func _on_selection_changed(selected_id: String, part_data: Dictionary) -> void:
 		for l in workspace.blueprint.links:
 			if String(l.get("a", "")) == selected_id or String(l.get("b", "")) == selected_id:
 				link_cnt += 1
-	stats_lbl.text = "Mass: %.2f kg • Strength: %d • Role: %s" % [
-		float(def.get("mass", 1.0)),
-		int(def.get("durability", 80)),
-		String(def.get("shape_cue", "PART"))
-	]
+	if workspace.show_engineering_specs:
+		stats_lbl.text = "Mass: %.2f kg • Strength: %d • Role: %s" % [
+			float(def.get("mass", 1.0)),
+			int(def.get("durability", 80)),
+			String(def.get("shape_cue", "PART"))
+		]
+	else:
+		stats_lbl.text = "Drag to position • Rotate or tune below"
 	del_links_btn.visible = link_cnt > 0
 	del_links_btn.text = "Cut Links (%d)" % link_cnt
 	var plabel := String(def.get("param_label", ""))
@@ -405,6 +428,9 @@ func _populate_results_modal(res: Dictionary, won: bool, unlock_part: String) ->
 	], 16, JugaadTheme.COL_CREAM))
 	if won and not unlock_part.is_empty():
 		results_vbox.add_child(UiHelpers.make_label("Unlocked Material: " + String(ComponentCatalog.get_def(unlock_part).get("name", unlock_part)), 18, JugaadTheme.COL_SAFFRON))
+	var sm_st := Services.save_manager()
+	if won and is_instance_valid(sm_st) and not sm_st.last_newly_discovered_styles.is_empty():
+		results_vbox.add_child(UiHelpers.make_label("New Style Discovered: " + ", ".join(sm_st.last_newly_discovered_styles), 17, JugaadTheme.COL_MANGO))
 
 	var row1 := HBoxContainer.new()
 	row1.add_theme_constant_override("separation", 10)
@@ -440,7 +466,7 @@ func _populate_results_modal(res: Dictionary, won: bool, unlock_part: String) ->
 	row2.add_theme_constant_override("separation", 10)
 	results_vbox.add_child(row2)
 
-	var save_btn := UiHelpers.make_button("Save Invention", Vector2(160, 46))
+	var save_btn := UiHelpers.make_button("Save", Vector2(120, 46))
 	save_btn.pressed.connect(func() -> void:
 		var slot := "%s_%d" % [String(workspace.challenge.get("id", "jugaad")), Time.get_unix_time_from_system()]
 		var sm := Services.save_manager()
@@ -452,7 +478,17 @@ func _populate_results_modal(res: Dictionary, won: bool, unlock_part: String) ->
 	)
 	row2.add_child(save_btn)
 
-	var share_btn := UiHelpers.make_button("Share Summary", Vector2(160, 46))
+	var code_btn := UiHelpers.make_button("Copy Code", Vector2(138, 46))
+	code_btn.pressed.connect(func() -> void:
+		if workspace.blueprint != null:
+			DisplayServer.clipboard_set(workspace.blueprint.to_share_code())
+			var gs := Services.game_state()
+			if is_instance_valid(gs):
+				gs.show_toast("Copied shareable JGD1 code!", false)
+	)
+	row2.add_child(code_btn)
+
+	var share_btn := UiHelpers.make_button("Share Summary", Vector2(150, 46))
 	share_btn.pressed.connect(func() -> void:
 		var summary := ScoringEngine.format_share_summary(workspace.challenge, workspace.blueprint, res)
 		DisplayServer.clipboard_set(summary)

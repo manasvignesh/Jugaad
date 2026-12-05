@@ -8,7 +8,7 @@ Official requirements verified against Google Play target API policy (Android 16
 - [x] **Target SDK:** `target_sdk = 36` (Android 16) configured in `export_presets.cfg` and `android/build/config.gradle`.
 - [x] **Compile SDK:** `compileSdk = 36` matching Android SDK Platform 36.
 - [x] **Min SDK:** `min_sdk = 24` (Android 7.0) for broad compatibility on affordable Android phones.
-- [x] **64-bit Support:** `arm64-v8a` enabled (`armeabi-v7a` optional for legacy 32-bit hardware).
+- [x] **64-bit Support:** `arm64-v8a` + `armeabi-v7a` enabled on `preset.1` (`Android AAB`); `preset.0` (`Android APK`) additionally enables `x86_64=true` for emulator testing.
 - [x] **App Bundle Format:** Release `.aab` exported via Godot Gradle build (`use_gradle_build = true`, `export_format = 1`).
 - [x] **Installable Test APK:** Standalone `.apk` exported and verified.
 - [x] **Landscape Orientation:** `window/handheld/orientation = 0` (`LANDSCAPE`) + safe-area notch insets (`MobilePlatform.update_safe_area()`).

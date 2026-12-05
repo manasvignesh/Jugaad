@@ -10,6 +10,7 @@ const REPLAYS_DIR := "user://replays"
 
 var profile: Dictionary = {}
 var settings: Dictionary = {}
+var last_newly_discovered_styles: Array[String] = []
 
 
 func _ready() -> void:
@@ -41,6 +42,7 @@ static func default_profile() -> Dictionary:
 			"slipper"
 		],
 		"completed_challenges": {},
+		"discovered_styles": {},
 		"achievements": [],
 		"stats": {
 			"challenges_completed": 0,
@@ -66,6 +68,7 @@ static func default_settings() -> Dictionary:
 		"quality_preset": "balanced",
 		"target_fps": 60,
 		"shake_strength": 1.0,
+		"haptics_enabled": true,
 		"reduced_motion": false,
 		"colorblind_cues": false,
 		"ui_scale": 1.0,
@@ -193,6 +196,16 @@ func record_challenge_result(challenge_id: String, score_res: Dictionary, bluepr
 	}
 	profile["completed_challenges"] = completed_map
 
+	last_newly_discovered_styles = []
+	var styles_map: Dictionary = profile.get("discovered_styles", {})
+	var chal_styles: Array = styles_map.get(challenge_id, [])
+	for st_name in classify_solution_styles(blueprint):
+		if not chal_styles.has(st_name):
+			chal_styles.append(st_name)
+			last_newly_discovered_styles.append(st_name)
+	styles_map[challenge_id] = chal_styles
+	profile["discovered_styles"] = styles_map
+
 	var stats: Dictionary = profile.get("stats", {})
 	if first_time:
 		stats["challenges_completed"] = int(stats.get("challenges_completed", 0)) + 1
@@ -203,6 +216,45 @@ func record_challenge_result(challenge_id: String, score_res: Dictionary, bluepr
 	newly_unlocked_achievements = _evaluate_achievements()
 	save_profile()
 	return newly_unlocked_achievements
+
+
+func get_discovered_styles(challenge_id: String) -> Array:
+	var styles_map: Dictionary = profile.get("discovered_styles", {})
+	var arr: Variant = styles_map.get(challenge_id, [])
+	return arr if arr is Array else []
+
+
+func get_total_discovered_style_count() -> int:
+	var total := 0
+	var styles_map: Dictionary = profile.get("discovered_styles", {})
+	for val in styles_map.values():
+		if val is Array:
+			total += (val as Array).size()
+	return total
+
+
+static func classify_solution_styles(bp: BlueprintModel) -> Array[String]:
+	var out: Array[String] = []
+	if bp == null:
+		return out
+	var counts := bp.count_by_type()
+	if int(counts.get("small_motor", 0)) > 0 or int(counts.get("bicycle_wheel", 0)) >= 2:
+		out.append("Motor & Wheels")
+	if int(counts.get("balloon", 0)) > 0:
+		out.append("Balloon Lift")
+	if int(counts.get("old_fan", 0)) > 0 or int(counts.get("umbrella", 0)) > 0 or int(counts.get("cardboard_sheet", 0)) > 0:
+		out.append("Wind & Glider")
+	if int(counts.get("plastic_bottle", 0)) > 0 or int(counts.get("bucket", 0)) > 0:
+		out.append("Buoyant Vessel")
+	if int(counts.get("spring", 0)) > 0 or int(counts.get("rubber_band", 0)) > 0 or int(counts.get("hinge", 0)) > 0:
+		out.append("Elastic & Pivot")
+	if int(counts.get("rope", 0)) > 0:
+		out.append("Rope Rigging")
+	if out.is_empty():
+		out.append("Gravity Ramp")
+	if (bp.parts.size() + bp.links.size()) <= 3:
+		out.append("Minimalist")
+	return out
 
 
 func increment_run_stat(key: String, delta: int = 1) -> void:

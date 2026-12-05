@@ -4,17 +4,24 @@ extends RefCounted
 
 static func build_splash(on_ready_done: Callable) -> Control:
 	var root := UiHelpers.make_root_control("SplashScreen")
-	UiHelpers.make_backdrop(root, Color(0.10, 0.12, 0.21, 0.96))
+	UiHelpers.make_backdrop(root, Color(0.07, 0.09, 0.16, 0.28))
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(center)
 
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(580, 0)
+	center.add_child(card)
+
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 16)
-	vbox.custom_minimum_size = Vector2(560, 0)
-	center.add_child(vbox)
+	card.add_child(vbox)
 
-	var title := UiHelpers.make_label("JUGAAD", 56, JugaadTheme.COL_MANGO, false)
+	var badge := UiHelpers.make_label("HANDCRAFTED PHYSICS SANDBOX", 14, JugaadTheme.COL_SAFFRON, false)
+	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vbox.add_child(badge)
+
+	var title := UiHelpers.make_label("JUGAAD", 62, JugaadTheme.COL_MANGO, false)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(title)
 
@@ -26,12 +33,7 @@ static func build_splash(on_ready_done: Callable) -> Control:
 	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(tag)
 
-	var bar := ProgressBar.new()
-	bar.custom_minimum_size = Vector2(460, 24)
-	bar.value = 100.0
-	vbox.add_child(bar)
-
-	var start_btn := UiHelpers.make_button("Tap to Enter Workshop", Vector2(280, 56), JugaadTheme.COL_TERRACOTTA)
+	var start_btn := UiHelpers.make_button("Tap to Enter Workshop", Vector2(300, 60), JugaadTheme.COL_TERRACOTTA)
 	start_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	start_btn.pressed.connect(on_ready_done)
 	vbox.add_child(start_btn)
@@ -105,7 +107,7 @@ static func build_tutorial() -> Control:
 
 static func build_main_menu() -> Control:
 	var root := UiHelpers.make_root_control("MainMenuScreen")
-	UiHelpers.make_backdrop(root, Color(0.08, 0.10, 0.18, 0.72))
+	UiHelpers.make_backdrop(root, Color(0.07, 0.09, 0.16, 0.36))
 	var mc := UiHelpers.make_safe_margin(root)
 
 	var hbox := HBoxContainer.new()
@@ -125,7 +127,8 @@ static func build_main_menu() -> Control:
 
 	var stats: Dictionary = SaveManager.profile.get("stats", {})
 	var done_cnt := int(stats.get("challenges_completed", 0))
-	lv.add_child(UiHelpers.make_label("Maker: %s  |  Campaign Progress: %d / 42" % [String(SaveManager.profile.get("player_name", "Maker")), done_cnt], 18, JugaadTheme.COL_SAFFRON))
+	var style_cnt := SaveManager.get_total_discovered_style_count()
+	lv.add_child(UiHelpers.make_label("Maker: %s  |  Stages: %d / 42  |  Styles: %d" % [String(SaveManager.profile.get("player_name", "Maker")), done_cnt, style_cnt], 18, JugaadTheme.COL_SAFFRON))
 
 	var play_btn := UiHelpers.make_button("CAMPAIGN (42 Challenges)", Vector2(320, 60), JugaadTheme.COL_TERRACOTTA)
 	play_btn.pressed.connect(func() -> void: GameState.navigate_to("challenge_select", {}, true))
@@ -220,7 +223,9 @@ static func build_challenge_select() -> Control:
 			cv.add_child(UiHelpers.make_label("#%d  %s" % [int(c["index"]), String(c["title"])], 20, JugaadTheme.COL_MANGO))
 			cv.add_child(UiHelpers.make_label("%s  •  %s" % [cat.capitalize(), String(c["theme"]).replace("_", " ").capitalize()], 15, JugaadTheme.COL_SAFFRON))
 			cv.add_child(UiHelpers.make_label(String(c["description"]), 15, JugaadTheme.COL_MUTED))
-			cv.add_child(UiHelpers.make_label("%s   Best: %d pts" % [star_txt, best_score], 16, JugaadTheme.COL_CREAM))
+			var st_list := SaveManager.get_discovered_styles(cid)
+			var st_txt := " • Styles: %s" % ", ".join(st_list.slice(0, 2)) if not st_list.is_empty() else ""
+			cv.add_child(UiHelpers.make_label("%s   Best: %d pts%s" % [star_txt, best_score, st_txt], 16, JugaadTheme.COL_CREAM))
 			var go_btn := UiHelpers.make_button("Build & Solve", Vector2(180, 44), JugaadTheme.COL_NEEM if stars > 0 else JugaadTheme.COL_TERRACOTTA)
 			var chal_copy: Dictionary = c.duplicate(true)
 			go_btn.pressed.connect(func() -> void: GameState.start_challenge(chal_copy, "campaign"))

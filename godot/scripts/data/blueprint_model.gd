@@ -118,6 +118,30 @@ func canonical_hash() -> String:
 	return canonical.sha256_text()
 
 
+func to_share_code() -> String:
+	var bytes := JSON.stringify(to_dict()).to_utf8_buffer()
+	return "JGD1:" + Marshalls.raw_to_base64(bytes)
+
+
+static func from_share_code(raw_code: String) -> BlueprintModel:
+	var cleaned := raw_code.strip_edges()
+	if not cleaned.begins_with("JGD1:"):
+		return null
+	var payload_b64 := cleaned.substr(5).strip_edges()
+	if payload_b64.is_empty():
+		return null
+	var raw := Marshalls.base64_to_raw(payload_b64)
+	if raw.is_empty():
+		return null
+	var json_str := raw.get_string_from_utf8()
+	if json_str.is_empty():
+		return null
+	var parsed := JSON.new()
+	if parsed.parse(json_str) != OK or not (parsed.data is Dictionary):
+		return null
+	return from_dict(parsed.data as Dictionary)
+
+
 func compute_total_cost() -> int:
 	var total := 0
 	for p in parts:

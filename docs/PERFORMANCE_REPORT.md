@@ -6,10 +6,10 @@
 
 Measured on desktop Windows 11 (`Godot Engine v4.7.2-stable`, `Jolt Physics`, 60Hz fixed physics tick, `test_frame_budget.gd` post-final physics edits):
 
-- **Average Frame Time (`avg_ms`):** `0.34 ms`
-- **95th Percentile (`p95_ms`):** `0.29 ms` (well below `16.6 ms` target budget for 60 FPS mobile targets)
-- **99th Percentile (`p99_ms`):** `1.26 ms`
-- **Observed Max Spike (`max_ms`):** `43.46 ms` (one-time first-frame Jolt/node initialization spike before steady-state loop; steady simulation runs `< 1.3 ms/frame`)
+- **Average Frame Time (`avg_ms`):** `0.21 ms`
+- **95th Percentile (`p95_ms`):** `0.24 ms` (well below `16.6 ms` target budget for 60 FPS mobile targets)
+- **99th Percentile (`p99_ms`):** `0.59 ms`
+- **Observed Max Spike (`max_ms`):** `25.80 ms` (one-time first-frame Jolt/node initialization spike before steady-state loop; steady simulation runs `< 0.6 ms/frame`)
 - **Exit Status:** `EXIT_PERF=0`
 
 ---

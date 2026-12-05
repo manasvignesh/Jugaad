@@ -71,6 +71,8 @@ func update_safe_area() -> void:
 
 
 func trigger_haptic(ms: int = 20) -> void:
+	if is_instance_valid(SaveManager) and not bool(SaveManager.settings.get("haptics_enabled", true)):
+		return
 	if OS.has_feature("mobile") and DisplayServer.get_name() != "headless":
 		Input.vibrate_handheld(ms)
 

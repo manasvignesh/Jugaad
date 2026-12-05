@@ -119,13 +119,109 @@ static func build_multiplayer_lobby(host_node: Node) -> Control:
 		GameState.start_challenge(ch, "competitive")
 	)
 	comp_tab.add_child(room_info_lbl)
-	comp_tab.add_child(enter_build)
+
+	var room_act_row := HBoxContainer.new()
+	room_act_row.add_theme_constant_override("separation", 10)
+	comp_tab.add_child(room_act_row)
+	room_act_row.add_child(enter_build)
+
+	var copy_code_btn := UiHelpers.make_button("Copy Room Code", Vector2(180, 52))
+	copy_code_btn.pressed.connect(func() -> void:
+		var rcode := String(GameState.active_room_state.get("code", ""))
+		if rcode.is_empty():
+			GameState.show_toast("Create or join a room first!", true)
+		else:
+			DisplayServer.clipboard_set(rcode)
+			GameState.show_toast("Copied room code: " + rcode, false)
+	)
+	room_act_row.add_child(copy_code_btn)
+
+	comp_tab.add_child(UiHelpers.make_label("Live Creator Room Scoreboard & Replays:", 18, JugaadTheme.COL_SAFFRON))
+	var room_scroll := ScrollContainer.new()
+	room_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	comp_tab.add_child(room_scroll)
+	var room_board := VBoxContainer.new()
+	room_board.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	room_board.add_theme_constant_override("separation", 8)
+	room_scroll.add_child(room_board)
+
+	var refresh_room_board := func(rm_state: Dictionary) -> void:
+		if not is_instance_valid(room_board):
+			return
+		for c in room_board.get_children():
+			c.queue_free()
+		var players: Array = rm_state.get("players", [])
+		if players.is_empty():
+			room_board.add_child(UiHelpers.make_label("Join or create a room to see live submissions & watch replays.", 16, JugaadTheme.COL_MUTED))
+			return
+		var rid := String(rm_state.get("room_id", GameState.active_room_id))
+		var rcid := String(rm_state.get("challenge_id", "trans_01_mango_river"))
+		for pl in players:
+			if not (pl is Dictionary):
+				continue
+			var pcard := PanelContainer.new()
+			var prow := HBoxContainer.new()
+			prow.add_theme_constant_override("separation", 10)
+			pcard.add_child(prow)
+			var pname := String(pl.get("display_name", "Maker"))
+			var role := String(pl.get("role", "player"))
+			var sc: Variant = pl.get("verified_score", null)
+			var stat_txt := "%s (%s) — %s" % [pname, role, ("%d pts • %s • %.2fs" % [int(sc), String(pl.get("medal", "")), float(pl.get("elapsed_s", 0.0))]) if sc != null else "Building..."]
+			var lbl := UiHelpers.make_label(stat_txt, 17, JugaadTheme.COL_CREAM)
+			lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			prow.add_child(lbl)
+			if sc != null:
+				var watch_b := UiHelpers.make_button("Watch", Vector2(105, 42), JugaadTheme.COL_NEEM)
+				var uid := String(pl.get("user_id", ""))
+				watch_b.pressed.connect(func() -> void:
+					var rr: Dictionary = await ApiClient.fetch_room_replay(rid, uid)
+					if bool(rr.get("ok", false)) and is_instance_valid(host_node) and host_node.get("workspace") != null:
+						var rdata: Dictionary = rr["data"]
+						var ch := ChallengeRegistry.get_by_id(String(rdata.get("challenge_id", rcid)))
+						if not ch.is_empty():
+							GameState.start_challenge(ch, "competitive")
+							(host_node.get("workspace") as ConstructionWorkspace).start_replay_playback(rdata.get("replay", {}))
+					else:
+						GameState.show_toast("Replay unavailable: %s" % String(rr.get("error", "")), true)
+				)
+				prow.add_child(watch_b)
+			room_board.add_child(pcard)
+
+	var on_room_ws := func(evt: Dictionary) -> void:
+		if not is_instance_valid(room_board):
+			return
+		if evt.has("room") and evt["room"] is Dictionary:
+			GameState.active_room_state = evt["room"]
+			refresh_room_board.call(GameState.active_room_state)
+	ApiClient.room_event_received.connect(on_room_ws)
+	refresh_room_board.call(GameState.active_room_state)
 
 	# TAB 2: Community Workshop
 	var ws_tab := VBoxContainer.new()
 	ws_tab.name = "Community Workshop"
 	ws_tab.add_theme_constant_override("separation", 10)
 	tabs.add_child(ws_tab)
+
+	var code_imp_row := HBoxContainer.new()
+	code_imp_row.add_theme_constant_override("separation", 10)
+	ws_tab.add_child(code_imp_row)
+	var share_code_in := LineEdit.new()
+	share_code_in.placeholder_text = "Paste friend's JGD1:... blueprint code..."
+	share_code_in.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	share_code_in.custom_minimum_size = Vector2(280, 44)
+	code_imp_row.add_child(share_code_in)
+	var load_code_btn := UiHelpers.make_button("Load Share Code", Vector2(180, 44), JugaadTheme.COL_SAFFRON)
+	load_code_btn.pressed.connect(func() -> void:
+		var bp := BlueprintModel.from_share_code(share_code_in.text)
+		if bp == null:
+			GameState.show_toast("Invalid JGD1 share code!", true)
+			return
+		var ch := ChallengeRegistry.get_by_id(bp.challenge_id)
+		if ch.is_empty():
+			ch = ChallengeModel.default_sandbox_challenge()
+		GameState.start_challenge(ch, "workshop", bp)
+	)
+	code_imp_row.add_child(load_code_btn)
 
 	var ws_bar := HBoxContainer.new()
 	ws_bar.add_theme_constant_override("separation", 10)
@@ -233,14 +329,35 @@ static func build_rankings() -> Control:
 				var rank := 1
 				for r in rows:
 					var pc := PanelContainer.new()
-					pc.add_child(UiHelpers.make_label("#%d   %s   —   %d pts   (%.2fs, Cost %d, %s)" % [
+					var rrow := HBoxContainer.new()
+					rrow.add_theme_constant_override("separation", 10)
+					pc.add_child(rrow)
+					var rl := UiHelpers.make_label("#%d   %s   —   %d pts   (%.2fs, Cost %d, %s)" % [
 						rank,
 						String(r.get("display_name", "Maker")),
 						int(r.get("score", 0)),
 						float(r.get("elapsed_s", 0.0)),
 						int(r.get("cost", 0)),
 						String(r.get("medal", "Gold"))
-					], 18, JugaadTheme.COL_CREAM))
+					], 18, JugaadTheme.COL_CREAM)
+					rl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+					rrow.add_child(rl)
+					var eid := String(r.get("id", ""))
+					var rscope := scope
+					var watch_lb := UiHelpers.make_button("Watch", Vector2(100, 40), JugaadTheme.COL_SAFFRON)
+					watch_lb.pressed.connect(func() -> void:
+						var rr: Dictionary = await ApiClient.fetch_leaderboard_replay(rscope, eid)
+						if bool(rr.get("ok", false)):
+							var d: Dictionary = rr["data"]
+							var bp := BlueprintModel.from_dict(d.get("blueprint", {}))
+							var ch := ChallengeRegistry.get_by_id(String(d.get("challenge_id", bp.challenge_id)))
+							if not ch.is_empty():
+								GameState.start_challenge(ch, "campaign", bp)
+								GameState.show_toast("Loaded winning blueprint!", false)
+						else:
+							GameState.show_toast("Replay unavailable.", true)
+					)
+					rrow.add_child(watch_lb)
 					list.add_child(pc)
 					rank += 1
 		else:
@@ -413,6 +530,16 @@ static func build_settings() -> Control:
 			GameState.show_toast("Applied %s quality" % qid.capitalize(), false)
 		)
 		qrow.add_child(qb)
+
+	var hap_chk := CheckButton.new()
+	hap_chk.text = "Touch Haptics (subtle vibration on snap & victory)"
+	hap_chk.button_pressed = bool(SaveManager.settings.get("haptics_enabled", true))
+	hap_chk.custom_minimum_size = Vector2(400, 48)
+	hap_chk.toggled.connect(func(on: bool) -> void:
+		SaveManager.settings["haptics_enabled"] = on
+		SaveManager.save_settings()
+	)
+	pv.add_child(hap_chk)
 
 	var url_row := HBoxContainer.new()
 	url_row.add_theme_constant_override("separation", 10)

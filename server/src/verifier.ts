@@ -30,6 +30,25 @@ export interface VerificationOutcome {
   replay?: Record<string, unknown>;
 }
 
+const MAX_CONCURRENT_VERIFIERS = 3;
+let activeVerifiers = 0;
+const waitQueue: Array<() => void> = [];
+
+async function acquireVerifierSlot(): Promise<void> {
+  if (activeVerifiers < MAX_CONCURRENT_VERIFIERS) {
+    activeVerifiers++;
+    return;
+  }
+  await new Promise<void>((resolve) => waitQueue.push(resolve));
+  activeVerifiers++;
+}
+
+function releaseVerifierSlot(): void {
+  activeVerifiers = Math.max(0, activeVerifiers - 1);
+  const next = waitQueue.shift();
+  if (next) next();
+}
+
 export async function runAuthoritativeVerification(
   config: ServerConfig,
   rulesetVersion: string,
@@ -41,6 +60,7 @@ export async function runAuthoritativeVerification(
     return { ok: false, verified: false, error: "Authoritative Godot verifier is disabled in server config." };
   }
 
+  await acquireVerifierSlot();
   const jobId = crypto.randomUUID();
   const jobPath = path.join(os.tmpdir(), `jugaad_job_${jobId}.json`);
   const outPath = path.join(os.tmpdir(), `jugaad_out_${jobId}.json`);
@@ -108,6 +128,7 @@ export async function runAuthoritativeVerification(
       error: err instanceof Error ? err.message : String(err),
     };
   } finally {
+    releaseVerifierSlot();
     fs.rmSync(jobPath, { force: true });
     fs.rmSync(outPath, { force: true });
   }

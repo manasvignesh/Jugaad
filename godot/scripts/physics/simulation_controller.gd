@@ -43,6 +43,8 @@ var _survive_timer_s: float = 0.0
 var _broken_joints_count: int = 0
 var _payload_broken: bool = false
 var _water_splashed_ids: Dictionary = {}
+var _water_surfaces: Array[Node3D] = []
+var _water_anim_t: float = 0.0
 var _replay_frames: Array[Dictionary] = []
 var _last_hit_sfx_tick: int = -10
 
@@ -196,6 +198,7 @@ func _clear_containers() -> void:
 	switch_states.clear()
 	debris_spawners.clear()
 	spike_rects.clear()
+	_water_surfaces.clear()
 	built_data.clear()
 
 
@@ -232,6 +235,16 @@ func _build_environment(chal: Dictionary) -> void:
 		mi.mesh = bm
 		mi.material_override = MeshFactory.get_mat(_terrain_color(kind, theme), 0.85, 0.02)
 		sb.add_child(mi)
+		# Handcrafted non-colliding top coping rim (whitewashed plaster on terracotta/stone, warm plank trim on wood)
+		if float(sz[1]) >= 0.35:
+			var trim := BoxMesh.new()
+			trim.size = Vector3(float(sz[0]) + 0.08, 0.12, 2.28)
+			var tmi := MeshInstance3D.new()
+			tmi.mesh = trim
+			tmi.position = Vector3(0.0, float(sz[1]) * 0.5 - 0.04, 0.0)
+			var trim_col := Color(0.95, 0.91, 0.82) if (kind == "terracotta" or kind == "stone") else Color(0.72, 0.48, 0.26)
+			tmi.material_override = MeshFactory.get_mat(trim_col, 0.72, 0.04)
+			sb.add_child(tmi)
 		world_container.add_child(sb)
 
 	# 2. World Anchors
@@ -254,6 +267,16 @@ func _build_environment(chal: Dictionary) -> void:
 		mi.rotation_degrees = Vector3(90, 0, 0)
 		mi.material_override = MeshFactory.get_mat(Color(0.92, 0.72, 0.22), 0.3, 0.85, 1.0, 0.2)
 		sb.add_child(mi)
+		var plate := CylinderMesh.new()
+		plate.top_radius = 0.28
+		plate.bottom_radius = 0.30
+		plate.height = 0.14
+		var pmi := MeshInstance3D.new()
+		pmi.mesh = plate
+		pmi.position = Vector3(0.0, 0.0, -0.22)
+		pmi.rotation_degrees = Vector3(90, 0, 0)
+		pmi.material_override = MeshFactory.get_mat(Color(0.32, 0.22, 0.14), 0.78, 0.1)
+		sb.add_child(pmi)
 		world_container.add_child(sb)
 		anchor_bodies[aid] = sb
 
@@ -270,8 +293,20 @@ func _build_environment(chal: Dictionary) -> void:
 		var wmi := MeshInstance3D.new()
 		wmi.mesh = wm
 		wmi.position = Vector3(float(pos[0]), float(pos[1]), 0.0)
-		wmi.material_override = MeshFactory.get_mat(Color(0.14, 0.62, 0.86), 0.12, 0.05, 0.58)
+		wmi.material_override = MeshFactory.get_mat(Color(0.12, 0.60, 0.84), 0.10, 0.08, 0.56)
 		world_container.add_child(wmi)
+		# Glistening surface foam crest
+		var crest_root := Node3D.new()
+		crest_root.position = Vector3(float(pos[0]), float(pos[1]) + float(sz[1]) * 0.5 - 0.04, 0.0)
+		crest_root.set_meta("base_y", crest_root.position.y)
+		var cm := BoxMesh.new()
+		cm.size = Vector3(float(sz[0]), 0.09, 2.44)
+		var cmi := MeshInstance3D.new()
+		cmi.mesh = cm
+		cmi.material_override = MeshFactory.get_mat(Color(0.76, 0.95, 1.0), 0.15, 0.0, 0.72, 0.25)
+		crest_root.add_child(cmi)
+		world_container.add_child(crest_root)
+		_water_surfaces.append(crest_root)
 
 	# 4. Hazards (spikes + debris spawners)
 	for hz in chal.get("hazards", []):
@@ -328,9 +363,36 @@ func _build_environment(chal: Dictionary) -> void:
 			gmi.mesh = gm
 			gmi.position = Vector3(float(pos[0]), float(pos[1]), 0.0)
 			var col := Color(0.22, 0.84, 0.46) if tkind == "goal_zone" else Color(0.32, 0.72, 0.96)
-			gmi.material_override = MeshFactory.get_mat(col, 0.4, 0.0, 0.28, 0.25)
+			gmi.material_override = MeshFactory.get_mat(col, 0.4, 0.0, 0.22, 0.22)
 			world_container.add_child(gmi)
 			entry["visual"] = gmi
+			# Handcrafted woven cane goal frame posts + glowing floor mat so goal stands out clearly
+			var mat_col := Color(0.86, 0.66, 0.32) if tkind == "goal_zone" else Color(0.26, 0.70, 0.92)
+			var pad := BoxMesh.new()
+			pad.size = Vector3(float(sz[0]), 0.10, 1.72)
+			var pad_mi := MeshInstance3D.new()
+			pad_mi.mesh = pad
+			pad_mi.position = Vector3(float(pos[0]), float(pos[1]) - float(sz[1]) * 0.5 + 0.05, 0.0)
+			pad_mi.material_override = MeshFactory.get_mat(col.lightened(0.2), 0.4, 0.0, 0.92, 0.35)
+			world_container.add_child(pad_mi)
+			for side_sign in [-1.0, 1.0]:
+				var post := CylinderMesh.new()
+				post.top_radius = 0.07
+				post.bottom_radius = 0.08
+				post.height = float(sz[1])
+				var pnode := MeshInstance3D.new()
+				pnode.mesh = post
+				pnode.position = Vector3(float(pos[0]) + side_sign * (float(sz[0]) * 0.5 - 0.06), float(pos[1]), 0.72)
+				pnode.material_override = MeshFactory.get_mat(mat_col, 0.72, 0.0)
+				world_container.add_child(pnode)
+				var finial := SphereMesh.new()
+				finial.radius = 0.12
+				finial.height = 0.24
+				var fnode := MeshInstance3D.new()
+				fnode.mesh = finial
+				fnode.position = Vector3(float(pos[0]) + side_sign * (float(sz[0]) * 0.5 - 0.06), float(pos[1]) + float(sz[1]) * 0.5 + 0.06, 0.72)
+				fnode.material_override = MeshFactory.get_mat(Color(0.98, 0.76, 0.14), 0.35, 0.25, 1.0, 0.25)
+				world_container.add_child(fnode)
 		elif tkind == "height_hold":
 			var line := BoxMesh.new()
 			line.size = Vector3(float(sz[0]), 0.10, 0.6)
@@ -411,6 +473,19 @@ func _terrain_color(kind: String, theme: String) -> Color:
 		"bed": return Color(0.32, 0.34, 0.30)
 		_:
 			return Color(0.68, 0.44, 0.30) if theme == "rooftop" else Color(0.48, 0.46, 0.42)
+
+
+func _process(delta: float) -> void:
+	if _water_surfaces.is_empty():
+		return
+	var mp := Services.mobile()
+	if is_instance_valid(mp) and mp.is_reduced_motion():
+		return
+	_water_anim_t += delta
+	for i in range(_water_surfaces.size()):
+		var ws := _water_surfaces[i]
+		if is_instance_valid(ws):
+			ws.position.y = float(ws.get_meta("base_y", ws.position.y)) + sin(_water_anim_t * 2.6 + float(i) * 1.1) * 0.035
 
 
 func _physics_process(_delta: float) -> void:

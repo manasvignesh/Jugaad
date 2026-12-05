@@ -33,9 +33,14 @@ var last_build_summary: Dictionary = {"connections": [], "com": Vector2.ZERO, "t
 
 var grid_snap_enabled: bool = true
 var grid_step: float = 0.25
+var show_engineering_specs: bool = false
 var _dragging_part: bool = false
 var _panning_cam: bool = false
 var _last_pointer_pos: Vector2 = Vector2.ZERO
+var _touches: Dictionary = {}
+var _last_pinch_dist: float = 0.0
+var _last_snap_happened: bool = false
+var _last_snap_fx_pos: Vector2 = Vector2(-999.0, -999.0)
 var _cam_center: Vector2 = Vector2(0.0, 2.2)
 var _cam_zoom_z: float = 16.5
 
@@ -253,16 +258,17 @@ func _refresh_build_overlays() -> void:
 		mi.position = Vector3(cp.x, cp.y, 0.34)
 		overlay_root.add_child(mi)
 
-	# Center-of-Mass marker
+	# Center-of-Mass marker (subtle amber balance dot in casual mode; crisp COM crosshair in Specs mode)
 	if bool(last_build_summary.get("has_com", false)):
 		var com: Vector2 = last_build_summary["com"]
 		var com_sph := SphereMesh.new()
-		com_sph.radius = 0.16
-		com_sph.height = 0.32
+		com_sph.radius = 0.17 if show_engineering_specs else 0.09
+		com_sph.height = 0.34 if show_engineering_specs else 0.18
 		var com_node := MeshInstance3D.new()
 		com_node.mesh = com_sph
 		com_node.position = Vector3(com.x, com.y, 0.42)
-		com_node.material_override = MeshFactory.get_mat(Color(1.0, 0.38, 0.12), 0.2, 0.1, 0.95, 0.55)
+		var com_alpha := 0.98 if show_engineering_specs else 0.48
+		com_node.material_override = MeshFactory.get_mat(Color(1.0, 0.38, 0.12), 0.2, 0.1, com_alpha, 0.55 if show_engineering_specs else 0.25)
 		overlay_root.add_child(com_node)
 
 	# Force direction vectors & predicted ballistic arc
@@ -631,16 +637,29 @@ func screen_to_world_xy(screen_pos: Vector2) -> Vector2:
 	return Vector2(hit.x, hit.y)
 
 
+func reset_camera_view() -> void:
+	_cam_center = Vector2(0.0, 2.2)
+	_cam_zoom_z = 16.5
+	if diorama != null:
+		diorama.set_camera_view(_cam_center, _cam_zoom_z)
+
+
+func toggle_engineering_specs() -> bool:
+	show_engineering_specs = not show_engineering_specs
+	_refresh_build_overlays()
+	return show_engineering_specs
+
+
 func handle_workspace_input(event: InputEvent) -> void:
 	if tool_mode == ToolMode.SIMULATE or tool_mode == ToolMode.REPLAY or tool_mode == ToolMode.DEMO:
 		return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
-			_cam_zoom_z = clampf(_cam_zoom_z - 1.2, 9.0, 26.0)
+			_cam_zoom_z = clampf(_cam_zoom_z - 1.2, 8.5, 26.0)
 			diorama.set_camera_view(_cam_center, _cam_zoom_z)
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
-			_cam_zoom_z = clampf(_cam_zoom_z + 1.2, 9.0, 26.0)
+			_cam_zoom_z = clampf(_cam_zoom_z + 1.2, 8.5, 26.0)
 			diorama.set_camera_view(_cam_center, _cam_zoom_z)
 		elif mb.button_index == MOUSE_BUTTON_RIGHT:
 			_panning_cam = mb.pressed
@@ -650,6 +669,7 @@ func handle_workspace_input(event: InputEvent) -> void:
 				_on_pointer_down(mb.position)
 			else:
 				_dragging_part = false
+				_panning_cam = false
 	elif event is InputEventKey:
 		var kev := event as InputEventKey
 		if kev.pressed and not kev.echo:
@@ -673,15 +693,40 @@ func handle_workspace_input(event: InputEvent) -> void:
 			_update_ghost_preview(screen_to_world_xy(mm.position))
 	elif event is InputEventScreenTouch:
 		var st := event as InputEventScreenTouch
-		if st.index == 0:
+		if st.pressed:
+			_touches[st.index] = st.position
+		else:
+			_touches.erase(st.index)
+		if _touches.size() >= 2 and _touches.has(0) and _touches.has(1):
+			_dragging_part = false
+			_panning_cam = false
+			_last_pinch_dist = (_touches[0] as Vector2).distance_to(_touches[1] as Vector2)
+		elif st.index == 0:
 			if st.pressed:
 				_on_pointer_down(st.position)
 			else:
 				_dragging_part = false
+				_panning_cam = false
+				_last_pinch_dist = 0.0
 	elif event is InputEventScreenDrag:
 		var sd := event as InputEventScreenDrag
-		if sd.index == 0 and _dragging_part and not selected_part_id.is_empty():
-			_drag_selected_to(screen_to_world_xy(sd.position))
+		_touches[sd.index] = sd.position
+		if _touches.size() >= 2 and _touches.has(0) and _touches.has(1):
+			var cur_dist := (_touches[0] as Vector2).distance_to(_touches[1] as Vector2)
+			if _last_pinch_dist > 1.0:
+				var diff := cur_dist - _last_pinch_dist
+				_cam_zoom_z = clampf(_cam_zoom_z - diff * 0.025, 8.5, 26.0)
+			_last_pinch_dist = cur_dist
+			_cam_center.x = clampf(_cam_center.x - sd.relative.x * 0.014, -9.0, 9.0)
+			_cam_center.y = clampf(_cam_center.y + sd.relative.y * 0.014, -1.0, 7.0)
+			diorama.set_camera_view(_cam_center, _cam_zoom_z)
+		elif sd.index == 0:
+			if _panning_cam:
+				_cam_center.x = clampf(_cam_center.x - sd.relative.x * 0.018, -9.0, 9.0)
+				_cam_center.y = clampf(_cam_center.y + sd.relative.y * 0.018, -1.0, 7.0)
+				diorama.set_camera_view(_cam_center, _cam_zoom_z)
+			elif _dragging_part and not selected_part_id.is_empty():
+				_drag_selected_to(screen_to_world_xy(sd.position))
 
 
 func _on_pointer_down(screen_pos: Vector2) -> void:
@@ -716,15 +761,19 @@ func _on_pointer_down(screen_pos: Vector2) -> void:
 				gs.show_toast("Tap a different part or anchor pin to complete link", false)
 		return
 
-	# Select / drag existing part
+	# Select / drag existing part, or 1-finger empty-canvas pan
 	var picked := _pick_part_near(wpos)
 	selected_part_id = picked
 	if not picked.is_empty():
 		push_undo_snapshot()
 		_dragging_part = true
+		_panning_cam = false
 		var am := Services.audio()
 		if is_instance_valid(am):
 			am.play_sfx("ui_tap")
+	else:
+		_panning_cam = true
+		_last_pointer_pos = screen_pos
 	_refresh_snap_previews()
 	_refresh_selection_visual()
 
@@ -733,7 +782,7 @@ func _pick_part_near(wpos: Vector2) -> String:
 	if blueprint == null:
 		return ""
 	var best_id := ""
-	var best_d := 1.05
+	var best_d := 1.18
 	for p in blueprint.parts:
 		var pp := Vector2(float(p["pos"][0]), float(p["pos"][1]))
 		var d := pp.distance_to(wpos)
@@ -759,6 +808,7 @@ func _pick_endpoint_near(wpos: Vector2) -> String:
 
 
 func _snap_position_with_assist(raw_pos: Vector2, exclude_id: String = "", comp_type: String = "", rot_deg: float = 0.0) -> Vector2:
+	_last_snap_happened = false
 	var pos := raw_pos
 	if grid_snap_enabled:
 		pos = Vector2(snappedf(pos.x, grid_step), snappedf(pos.y, grid_step))
@@ -774,6 +824,7 @@ func _snap_position_with_assist(raw_pos: Vector2, exclude_id: String = "", comp_
 		for anc in challenge.get("anchors", []):
 			var ap := Vector2(float(anc["pos"][0]), float(anc["pos"][1]))
 			if pos.distance_to(ap) < 0.36:
+				_last_snap_happened = true
 				return ap
 		return pos
 
@@ -806,6 +857,7 @@ func _snap_position_with_assist(raw_pos: Vector2, exclude_id: String = "", comp_
 							best_delta = cand - pos
 	if best_dist < 0.42:
 		var snapped_s := pos + best_delta
+		_last_snap_happened = true
 		return Vector2(snappedf(snapped_s.x, 0.01), snappedf(snapped_s.y, 0.01))
 	return pos
 
@@ -910,6 +962,9 @@ func _place_part_at(comp_id: String, wpos: Vector2) -> void:
 	tool_mode = ToolMode.SELECT_MOVE
 	mode_changed.emit("build")
 	_rebuild_preview()
+	_pop_part_visual(selected_part_id)
+	if _last_snap_happened and burst_root != null and DisplayServer.get_name() != "headless":
+		_spawn_burst(Vector3(snapped.x, snapped.y, 0.3), "snap")
 	blueprint_changed.emit()
 	var sm := Services.save_manager()
 	if is_instance_valid(sm):
@@ -919,7 +974,22 @@ func _place_part_at(comp_id: String, wpos: Vector2) -> void:
 		am.play_sfx("snap_click")
 	var mp := Services.mobile()
 	if is_instance_valid(mp):
-		mp.trigger_haptic(15)
+		mp.trigger_haptic(18 if _last_snap_happened else 12)
+
+
+func _pop_part_visual(pid: String) -> void:
+	if DisplayServer.get_name() == "headless" or not _preview_nodes.has(pid):
+		return
+	var mp := Services.mobile()
+	if is_instance_valid(mp) and mp.is_reduced_motion():
+		return
+	var vis: Node3D = _preview_nodes[pid]
+	if not is_instance_valid(vis):
+		return
+	vis.scale = Vector3.ONE * 0.72
+	var tw := create_tween()
+	tw.tween_property(vis, "scale", Vector3.ONE * 1.12, 0.10).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(vis, "scale", Vector3.ONE, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 
 
 func _drag_selected_to(wpos: Vector2) -> void:
@@ -929,6 +999,16 @@ func _drag_selected_to(wpos: Vector2) -> void:
 	var snapped := _clamp_to_build_zones(_snap_position_with_assist(wpos, selected_part_id))
 	p["pos"] = [snappedf(snapped.x, 0.01), snappedf(snapped.y, 0.01)]
 	_rebuild_preview()
+	if _last_snap_happened and _last_snap_fx_pos.distance_to(snapped) > 0.15:
+		_last_snap_fx_pos = snapped
+		if burst_root != null and DisplayServer.get_name() != "headless":
+			_spawn_burst(Vector3(snapped.x, snapped.y, 0.3), "snap")
+		var am := Services.audio()
+		if is_instance_valid(am):
+			am.play_sfx("snap_click")
+		var mp := Services.mobile()
+		if is_instance_valid(mp):
+			mp.trigger_haptic(10)
 	blueprint_changed.emit()
 
 
@@ -957,15 +1037,49 @@ func _on_feedback_event(tier: String, sfx_key: String, world_pos: Vector3) -> vo
 			"medium": diorama.add_trauma(0.35)
 			"large": diorama.add_trauma(0.75)
 	if burst_root != null and DisplayServer.get_name() != "headless" and tier in ["medium", "large"]:
-		_spawn_burst(world_pos, sfx_key)
+		if sfx_key == "victory":
+			_spawn_celebration_confetti()
+			var mp := Services.mobile()
+			if is_instance_valid(mp):
+				mp.trigger_haptic(35)
+		else:
+			_spawn_burst(world_pos, sfx_key)
+
+
+func _spawn_celebration_confetti() -> void:
+	var center := Vector3(4.5, 2.2, 0.4)
+	var tgts: Array = challenge.get("targets", [])
+	if not tgts.is_empty():
+		var tp: Array = tgts[0].get("pos", [4.5, 1.5])
+		center = Vector3(float(tp[0]), float(tp[1]) + 0.5, 0.45)
+	var cols := [
+		Color(1.0, 0.78, 0.14),
+		Color(0.96, 0.50, 0.14),
+		Color(0.18, 0.78, 0.46),
+		Color(0.92, 0.28, 0.36)
+	]
+	var cube := BoxMesh.new()
+	cube.size = Vector3(0.18, 0.18, 0.08)
+	for i in range(14):
+		var p := MeshInstance3D.new()
+		p.mesh = cube
+		p.position = center
+		p.material_override = MeshFactory.get_mat(cols[i % cols.size()], 0.35, 0.0, 0.95, 0.45)
+		burst_root.add_child(p)
+		var tw := create_tween()
+		var off := Vector3(randf_range(-2.6, 2.6), randf_range(0.6, 2.8), randf_range(-0.3, 0.6))
+		tw.tween_property(p, "position", center + off, 0.68).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.parallel().tween_property(p, "rotation_degrees", Vector3(randf_range(-180, 180), 0, randf_range(-360, 360)), 0.68)
+		tw.parallel().tween_property(p, "scale", Vector3.ONE * 0.12, 0.68)
+		tw.tween_callback(p.queue_free)
 
 
 func _spawn_burst(wpos: Vector3, kind: String) -> void:
-	var col := Color(0.98, 0.32, 0.22) if kind == "fail_comedy" else Color(0.98, 0.85, 0.24)
+	var col := Color(0.98, 0.32, 0.22) if kind == "fail_comedy" else (Color(0.24, 0.94, 0.68) if kind == "snap" else Color(0.98, 0.85, 0.24))
 	var mat := MeshFactory.get_mat(col, 0.3, 0.0, 0.85, 0.6)
 	var sph := SphereMesh.new()
-	sph.radius = 0.16
-	sph.height = 0.32
+	sph.radius = 0.12 if kind == "snap" else 0.16
+	sph.height = 0.24 if kind == "snap" else 0.32
 	for _i in range(4):
 		var p := MeshInstance3D.new()
 		p.mesh = sph

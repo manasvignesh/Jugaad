@@ -56,11 +56,11 @@ static func build_theme(ui_scale: float = 1.0) -> Theme:
 	var base_font := int(round(20.0 * clampf(ui_scale, 0.85, 1.35)))
 	th.default_font_size = base_font
 
-	var btn_normal := _flat_box(COL_CARD, COL_SAFFRON, 1, 10, 14, 8)
-	var btn_hover := _flat_box(Color(0.24, 0.31, 0.50, 1.0), COL_MANGO, 2, 10, 14, 8)
-	var btn_pressed := _flat_box(COL_TERRACOTTA, COL_CREAM, 2, 10, 14, 8)
-	var btn_focus := _flat_box(Color(0.24, 0.31, 0.50, 1.0), COL_CREAM, 3, 10, 14, 8)
-	var btn_disabled := _flat_box(Color(0.14, 0.16, 0.22, 0.7), Color(0.3, 0.34, 0.4), 1, 10, 14, 8)
+	var btn_normal := _flat_box(COL_CARD, COL_SAFFRON, 1, 12, 14, 8, 3)
+	var btn_hover := _flat_box(Color(0.24, 0.31, 0.50, 1.0), COL_MANGO, 2, 12, 14, 8, 4)
+	var btn_pressed := _flat_box(COL_TERRACOTTA, COL_CREAM, 2, 12, 14, 8, 1)
+	var btn_focus := _flat_box(Color(0.24, 0.31, 0.50, 1.0), COL_CREAM, 3, 12, 14, 8, 4)
+	var btn_disabled := _flat_box(Color(0.14, 0.16, 0.22, 0.7), Color(0.3, 0.34, 0.4), 1, 12, 14, 8, 0)
 
 	th.set_stylebox("normal", "Button", btn_normal)
 	th.set_stylebox("hover", "Button", btn_hover)
@@ -72,7 +72,7 @@ static func build_theme(ui_scale: float = 1.0) -> Theme:
 	th.set_color("font_focus_color", "Button", COL_MANGO)
 	th.set_color("font_disabled_color", "Button", Color(0.55, 0.58, 0.64))
 
-	var panel_box := _flat_box(COL_PANEL, Color(0.38, 0.46, 0.65, 0.9), 2, 14, 16, 14)
+	var panel_box := _flat_box(Color(0.12, 0.15, 0.26, 0.88), Color(0.96, 0.68, 0.24, 0.55), 2, 16, 18, 14, 8)
 	th.set_stylebox("panel", "PanelContainer", panel_box)
 	th.set_stylebox("panel", "Panel", panel_box)
 
@@ -86,7 +86,7 @@ static func build_theme(ui_scale: float = 1.0) -> Theme:
 	return th
 
 
-static func _flat_box(bg: Color, border: Color, bw: int, rad: int, px: int, py: int) -> StyleBoxFlat:
+static func _flat_box(bg: Color, border: Color, bw: int, rad: int, px: int, py: int, shadow_px: int = 0) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
 	sb.border_color = border
@@ -96,4 +96,8 @@ static func _flat_box(bg: Color, border: Color, bw: int, rad: int, px: int, py: 
 	sb.content_margin_right = px
 	sb.content_margin_top = py
 	sb.content_margin_bottom = py
+	if shadow_px > 0:
+		sb.shadow_color = Color(0.03, 0.04, 0.10, 0.42)
+		sb.shadow_size = shadow_px
+		sb.shadow_offset = Vector2(0, 3)
 	return sb

@@ -189,6 +189,37 @@ export function createApp(config: ServerConfig): AppInstance {
         return;
       }
 
+      const lbReplayMatch = pathname.match(/^\/api\/v1\/leaderboards\/([^/]+)\/replays\/([^/]+)$/);
+      if (method === "GET" && lbReplayMatch) {
+        const scope = decodeURIComponent(lbReplayMatch[1]);
+        const entryId = decodeURIComponent(lbReplayMatch[2]);
+        const row = db
+          .prepare(
+            "SELECT id, scope, challenge_id, user_id, display_name, score, stars, medal, elapsed_s, cost, blueprint_json, replay_json, created_at FROM leaderboards WHERE id = ? AND scope = ?"
+          )
+          .get(entryId, scope) as Record<string, unknown> | undefined;
+        if (!row) {
+          json(res, 404, { error: "Leaderboard replay not found" });
+          return;
+        }
+        json(res, 200, {
+          ok: true,
+          id: row.id,
+          scope: row.scope,
+          challenge_id: row.challenge_id,
+          user_id: row.user_id,
+          display_name: row.display_name,
+          score: row.score,
+          stars: row.stars,
+          medal: row.medal,
+          elapsed_s: row.elapsed_s,
+          cost: row.cost,
+          blueprint: JSON.parse(String(row.blueprint_json ?? "{}")),
+          replay: JSON.parse(String(row.replay_json ?? "{}")),
+        });
+        return;
+      }
+
       if (method === "GET" && pathname.startsWith("/api/v1/leaderboards/")) {
         const scope = decodeURIComponent(pathname.slice("/api/v1/leaderboards/".length));
         if (scope === "daily") {
@@ -336,6 +367,41 @@ export function createApp(config: ServerConfig): AppInstance {
         const snap = getRoomSnapshot(roomId)!;
         broadcastRoom(roomId, { type: "submission_verified", user_id: user.sub, score_result: ver.score_result, room: snap });
         json(res, 200, { verified: true, verified_score: ver.score_result.score, score_result: ver.score_result, room: snap });
+        return;
+      }
+
+      const roomReplayMatch = pathname.match(/^\/api\/v1\/rooms\/([^/]+)\/replays\/([^/]+)$/);
+      if (method === "GET" && roomReplayMatch) {
+        const roomId = decodeURIComponent(roomReplayMatch[1]);
+        const targetUid = decodeURIComponent(roomReplayMatch[2]);
+        const room = db.prepare("SELECT challenge_id, seed FROM rooms WHERE room_id = ?").get(roomId) as Record<string, unknown> | undefined;
+        if (!room) {
+          json(res, 404, { error: "Room not found" });
+          return;
+        }
+        const part = db
+          .prepare(
+            "SELECT user_id, display_name, verified_score, medal, elapsed_s, cost, blueprint_hash, replay_json FROM room_participants WHERE room_id = ? AND user_id = ?"
+          )
+          .get(roomId, targetUid) as Record<string, unknown> | undefined;
+        if (!part || !part.replay_json) {
+          json(res, 404, { error: "Submitted replay not found for participant" });
+          return;
+        }
+        json(res, 200, {
+          ok: true,
+          room_id: roomId,
+          challenge_id: room.challenge_id,
+          seed: room.seed,
+          user_id: part.user_id,
+          display_name: part.display_name,
+          verified_score: part.verified_score,
+          medal: part.medal,
+          elapsed_s: part.elapsed_s,
+          cost: part.cost,
+          blueprint_hash: part.blueprint_hash,
+          replay: JSON.parse(String(part.replay_json)),
+        });
         return;
       }
 

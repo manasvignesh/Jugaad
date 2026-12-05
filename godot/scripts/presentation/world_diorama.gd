@@ -28,23 +28,31 @@ func _ready() -> void:
 func _setup_lighting() -> void:
 	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-42.0, -28.0, 0.0)
-	sun.light_energy = 1.25
-	sun.light_color = Color(1.0, 0.96, 0.88)
+	sun.light_energy = 1.32
+	sun.light_color = Color(1.0, 0.96, 0.86)
 	var mp := Services.mobile()
 	sun.shadow_enabled = mp.current_quality != "eco" if is_instance_valid(mp) else true
 	add_child(sun)
+
+	# Cool sky-bounce rim light so terracotta undersides stay crisp on mobile
+	var rim := DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(26.0, 145.0, 0.0)
+	rim.light_energy = 0.42
+	rim.light_color = Color(0.68, 0.84, 1.0)
+	rim.shadow_enabled = false
+	add_child(rim)
 
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = Sky.new()
 	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.24, 0.44, 0.72)
-	sky_mat.sky_horizon_color = Color(0.95, 0.64, 0.42)
-	sky_mat.ground_bottom_color = Color(0.22, 0.16, 0.14)
-	sky_mat.ground_horizon_color = Color(0.75, 0.50, 0.35)
+	sky_mat.sky_top_color = Color(0.20, 0.44, 0.76)
+	sky_mat.sky_horizon_color = Color(0.98, 0.68, 0.42)
+	sky_mat.ground_bottom_color = Color(0.24, 0.17, 0.13)
+	sky_mat.ground_horizon_color = Color(0.78, 0.52, 0.35)
 	env.sky.sky_material = sky_mat
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.65
+	env.ambient_light_energy = 0.72
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	world_env = WorldEnvironment.new()
 	world_env.environment = env
@@ -130,50 +138,115 @@ func _add_prop_box(pos: Vector3, size: Vector3, col: Color, rot_z: float = 0.0) 
 
 
 func _spawn_rooftop_props() -> void:
-	# Classic blue water tank on brick stand, warm rooftop parapets & kites
-	_add_prop_box(Vector3(-9.5, 1.2, -5.0), Vector3(2.8, 4.5, 2.2), Color(0.84, 0.46, 0.32))
-	_add_prop_box(Vector3(9.5, 1.8, -5.5), Vector3(3.2, 5.5, 2.2), Color(0.78, 0.40, 0.28))
+	# Handcrafted Indian chhat (terrace): brick parapet blocks, whitewash sills, blue Sintex tank & PVC pipes, toran marigold bunting, kites
+	_add_prop_box(Vector3(-9.5, 1.2, -5.0), Vector3(2.8, 4.5, 2.2), Color(0.84, 0.44, 0.28))
+	_add_prop_box(Vector3(-9.5, 3.55, -5.0), Vector3(3.05, 0.26, 2.42), Color(0.94, 0.90, 0.82))
+	_add_prop_box(Vector3(9.5, 1.8, -5.5), Vector3(3.2, 5.5, 2.2), Color(0.78, 0.38, 0.26))
+	_add_prop_box(Vector3(9.5, 4.65, -5.5), Vector3(3.45, 0.26, 2.42), Color(0.94, 0.90, 0.82))
+	# Distant pastel neighbourhood rooftops for depth
+	_add_prop_box(Vector3(-4.6, -1.6, -8.8), Vector3(4.5, 3.4, 2.0), Color(0.90, 0.72, 0.52))
+	_add_prop_box(Vector3(4.2, -1.2, -9.2), Vector3(4.8, 4.2, 2.0), Color(0.72, 0.80, 0.86))
+	# Blue layered Sintex overhead water tank + black lid + pipe
 	var tank := CylinderMesh.new()
 	tank.top_radius = 0.85
 	tank.bottom_radius = 0.85
 	tank.height = 1.6
 	var tnode := MeshInstance3D.new()
 	tnode.mesh = tank
-	tnode.position = Vector3(-9.5, 4.3, -5.0)
-	tnode.material_override = MeshFactory.get_mat(Color(0.12, 0.44, 0.78), 0.45, 0.05)
+	tnode.position = Vector3(-9.5, 4.45, -5.0)
+	tnode.material_override = MeshFactory.get_mat(Color(0.10, 0.46, 0.84), 0.42, 0.05)
 	diorama_props.add_child(tnode)
-	# Colorful kite in sky
-	_add_prop_box(Vector3(5.5, 6.2, -8.5), Vector3(0.8, 0.8, 0.06), Color(0.98, 0.78, 0.18), 45.0)
+	var tlid := CylinderMesh.new()
+	tlid.top_radius = 0.34
+	tlid.bottom_radius = 0.36
+	tlid.height = 0.14
+	var tln := MeshInstance3D.new()
+	tln.mesh = tlid
+	tln.position = Vector3(-9.5, 5.30, -5.0)
+	tln.material_override = MeshFactory.get_mat(Color(0.12, 0.14, 0.18), 0.5, 0.1)
+	diorama_props.add_child(tln)
+	_add_prop_box(Vector3(-8.4, 3.8, -5.0), Vector3(1.4, 0.12, 0.12), Color(0.86, 0.88, 0.90))
+	# Terrace clothes/bunting garland
+	for b_i in range(-6, 7):
+		var col := Color(0.98, 0.58, 0.12) if abs(b_i) % 2 == 0 else Color(0.98, 0.82, 0.16)
+		_add_prop_box(Vector3(b_i * 0.95, 6.2 - abs(b_i) * 0.05, -6.2), Vector3(0.42, 0.42, 0.08), col, 45.0)
+	# Earthen matka water pots on the right terrace ledge
+	for m_i in range(2):
+		var pot := SphereMesh.new()
+		pot.radius = 0.32
+		pot.height = 0.58
+		var pnode := MeshInstance3D.new()
+		pnode.mesh = pot
+		pnode.position = Vector3(8.5 + m_i * 0.85, 5.05, -5.3)
+		pnode.material_override = MeshFactory.get_mat(Color(0.72, 0.32, 0.20), 0.82, 0.0)
+		diorama_props.add_child(pnode)
+	# Makar Sankranti Patang kites in sky
+	_add_prop_box(Vector3(5.5, 6.4, -8.5), Vector3(0.85, 0.85, 0.06), Color(0.98, 0.76, 0.14), 45.0)
+	_add_prop_box(Vector3(-4.2, 7.1, -9.6), Vector3(0.68, 0.68, 0.06), Color(0.88, 0.22, 0.38), 38.0)
 
 
 func _spawn_ghat_props() -> void:
 	for step in range(4):
-		_add_prop_box(Vector3(-8.5 + step * 0.9, -1.2 - step * 0.4, -4.5), Vector3(3.6, 0.6, 3.0), Color(0.74, 0.64, 0.50))
-		_add_prop_box(Vector3(8.5 - step * 0.9, -1.2 - step * 0.4, -4.5), Vector3(3.6, 0.6, 3.0), Color(0.74, 0.64, 0.50))
-	# Temple / ghat pavilion silhouettes
-	_add_prop_box(Vector3(-10.5, 2.2, -7.0), Vector3(2.8, 5.0, 2.5), Color(0.86, 0.72, 0.48))
-	_add_prop_box(Vector3(10.5, 2.4, -7.0), Vector3(2.6, 5.4, 2.5), Color(0.82, 0.58, 0.36))
+		_add_prop_box(Vector3(-8.5 + step * 0.9, -1.2 - step * 0.4, -4.5), Vector3(3.6, 0.6, 3.0), Color(0.78, 0.66, 0.48))
+		_add_prop_box(Vector3(8.5 - step * 0.9, -1.2 - step * 0.4, -4.5), Vector3(3.6, 0.6, 3.0), Color(0.78, 0.66, 0.48))
+	# Sandstone ghat pavilions + tiered temple shikhara domes + glowing diya lanterns
+	_add_prop_box(Vector3(-10.5, 2.2, -7.0), Vector3(2.8, 5.0, 2.5), Color(0.88, 0.72, 0.46))
+	_add_prop_box(Vector3(-10.5, 5.2, -7.0), Vector3(1.9, 1.4, 1.9), Color(0.92, 0.56, 0.22))
+	_add_prop_box(Vector3(10.5, 2.4, -7.0), Vector3(2.6, 5.4, 2.5), Color(0.84, 0.56, 0.34))
+	_add_prop_box(Vector3(10.5, 5.6, -7.0), Vector3(1.7, 1.3, 1.7), Color(0.92, 0.56, 0.22))
+	for diya_x in [-7.2, -5.8, 5.8, 7.2]:
+		var glow := SphereMesh.new()
+		glow.radius = 0.16
+		glow.height = 0.28
+		var gnode := MeshInstance3D.new()
+		gnode.mesh = glow
+		gnode.position = Vector3(diya_x, -0.75, -3.5)
+		gnode.material_override = MeshFactory.get_mat(Color(1.0, 0.74, 0.20), 0.25, 0.0, 1.0, 0.7)
+		diorama_props.add_child(gnode)
 
 
 func _spawn_monsoon_props() -> void:
 	for i in range(-2, 3):
-		var col := Color(0.24, 0.48, 0.62) if i % 2 == 0 else Color(0.68, 0.36, 0.28)
+		var col := Color(0.22, 0.46, 0.62) if i % 2 == 0 else Color(0.70, 0.34, 0.24)
 		_add_prop_box(Vector3(i * 5.2, 2.4, -6.5), Vector3(4.2, 6.5, 2.5), col)
-		_add_prop_box(Vector3(i * 5.2, 1.5, -5.0), Vector3(4.4, 0.3, 1.4), Color(0.92, 0.64, 0.18), -14.0)
+		# Striped corrugated monsoon awning
+		_add_prop_box(Vector3(i * 5.2, 1.5, -5.0), Vector3(4.4, 0.28, 1.4), Color(0.96, 0.66, 0.14), -14.0)
+		# Warm glowing shopfront lantern under each awning
+		var bulb := SphereMesh.new()
+		bulb.radius = 0.18
+		bulb.height = 0.32
+		var bnode := MeshInstance3D.new()
+		bnode.mesh = bulb
+		bnode.position = Vector3(i * 5.2, 0.95, -4.6)
+		bnode.material_override = MeshFactory.get_mat(Color(1.0, 0.84, 0.38), 0.2, 0.0, 1.0, 0.85)
+		diorama_props.add_child(bnode)
 
 
 func _spawn_science_fair_props() -> void:
-	# Exhibition display boards & colorful bunting flags
-	_add_prop_box(Vector3(0.0, 2.6, -5.5), Vector3(22.0, 7.0, 0.5), Color(0.92, 0.88, 0.78))
+	# School courtyard exhibition boards, warm stage proscenium & colorful bunting
+	_add_prop_box(Vector3(0.0, 2.6, -5.5), Vector3(22.0, 7.0, 0.5), Color(0.94, 0.90, 0.80))
+	_add_prop_box(Vector3(0.0, 5.9, -5.1), Vector3(14.0, 0.75, 0.4), Color(0.14, 0.36, 0.56))
 	for i in range(-8, 9):
-		var c := Color(0.94, 0.54, 0.16) if abs(i) % 2 == 0 else Color(0.18, 0.64, 0.46)
-		_add_prop_box(Vector3(i * 1.1, 6.0, -4.6), Vector3(0.55, 0.55, 0.08), c, 45.0)
+		var c := Color(0.96, 0.56, 0.14) if abs(i) % 2 == 0 else Color(0.16, 0.68, 0.46)
+		_add_prop_box(Vector3(i * 1.1, 6.2, -4.6), Vector3(0.55, 0.55, 0.08), c, 45.0)
 
 
 func _spawn_railway_props() -> void:
+	# Heritage red-brick station masonry pillars, arches & station clock
 	for i in range(-2, 3):
-		_add_prop_box(Vector3(i * 5.0, 1.0, -6.2), Vector3(2.2, 6.0, 2.2), Color(0.56, 0.34, 0.26))
-	_add_prop_box(Vector3(0.0, 4.2, -6.2), Vector3(24.0, 1.2, 2.4), Color(0.64, 0.38, 0.28))
+		_add_prop_box(Vector3(i * 5.0, 1.0, -6.2), Vector3(2.2, 6.0, 2.2), Color(0.60, 0.32, 0.24))
+		_add_prop_box(Vector3(i * 5.0, 4.1, -6.2), Vector3(2.5, 0.36, 2.4), Color(0.88, 0.84, 0.74))
+	_add_prop_box(Vector3(0.0, 4.7, -6.2), Vector3(24.0, 1.1, 2.4), Color(0.66, 0.36, 0.26))
+	var clk := CylinderMesh.new()
+	clk.top_radius = 0.75
+	clk.bottom_radius = 0.75
+	clk.height = 0.24
+	var cnode := MeshInstance3D.new()
+	cnode.mesh = clk
+	cnode.position = Vector3(0.0, 4.7, -4.9)
+	cnode.rotation_degrees = Vector3(90, 0, 0)
+	cnode.material_override = MeshFactory.get_mat(Color(0.96, 0.92, 0.80), 0.35, 0.1, 1.0, 0.25)
+	diorama_props.add_child(cnode)
 
 
 func _build_rain_streaks() -> void:
