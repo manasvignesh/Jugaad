@@ -233,7 +233,7 @@ func _build_environment(chal: Dictionary) -> void:
 		bm.size = Vector3(float(sz[0]), float(sz[1]), 2.2)
 		var mi := MeshInstance3D.new()
 		mi.mesh = bm
-		mi.material_override = MeshFactory.get_mat(_terrain_color(kind, theme), 0.85, 0.02)
+		mi.material_override = MeshFactory.get_terrain_mat(kind, _terrain_color(kind, theme))
 		sb.add_child(mi)
 		# Handcrafted non-colliding top coping rim (whitewashed plaster on terracotta/stone, warm plank trim on wood)
 		if float(sz[1]) >= 0.35:

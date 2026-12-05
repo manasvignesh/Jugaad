@@ -52,8 +52,16 @@ func _setup_lighting() -> void:
 	sky_mat.ground_horizon_color = Color(0.78, 0.52, 0.35)
 	env.sky.sky_material = sky_mat
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.72
+	env.ambient_light_energy = 0.78
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.fog_enabled = true
+	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+	env.fog_light_color = Color(0.92, 0.72, 0.54)
+	env.fog_density = 0.005
+	env.fog_sky_affect = 0.12
+	env.glow_enabled = true
+	env.glow_intensity = 0.35
+	env.glow_bloom = 0.12
 	world_env = WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)
@@ -92,6 +100,8 @@ func apply_theme(theme_id: String, wind_force: Vector2, rain_enabled: bool) -> v
 	if sky_mat:
 		sky_mat.sky_top_color = palette.get("sky_top", Color(0.24, 0.44, 0.72))
 		sky_mat.sky_horizon_color = palette.get("sky_horizon", Color(0.95, 0.64, 0.42))
+	if world_env and world_env.environment:
+		world_env.environment.fog_light_color = palette.get("sky_horizon", Color(0.92, 0.72, 0.54))
 
 	if sun:
 		sun.light_energy = 0.88 if rain_enabled else 1.25
@@ -110,7 +120,7 @@ func _build_background_diorama(theme_id: String, palette: Dictionary) -> void:
 	var base := MeshInstance3D.new()
 	base.mesh = floor_m
 	base.position = Vector3(0.0, -3.4, -4.0)
-	base.material_override = MeshFactory.get_mat(palette.get("floor_color", Color(0.7, 0.4, 0.3)), 0.9, 0.0)
+	base.material_override = MeshFactory.get_terrain_mat("terracotta" if theme_id == "rooftop" else "stone", palette.get("floor_color", Color(0.7, 0.4, 0.3)))
 	diorama_props.add_child(base)
 
 	match theme_id:
@@ -143,9 +153,32 @@ func _spawn_rooftop_props() -> void:
 	_add_prop_box(Vector3(-9.5, 3.55, -5.0), Vector3(3.05, 0.26, 2.42), Color(0.94, 0.90, 0.82))
 	_add_prop_box(Vector3(9.5, 1.8, -5.5), Vector3(3.2, 5.5, 2.2), Color(0.78, 0.38, 0.26))
 	_add_prop_box(Vector3(9.5, 4.65, -5.5), Vector3(3.45, 0.26, 2.42), Color(0.94, 0.90, 0.82))
-	# Distant pastel neighbourhood rooftops for depth
+	# Distant pastel neighbourhood rooftops & neem trees for depth
 	_add_prop_box(Vector3(-4.6, -1.6, -8.8), Vector3(4.5, 3.4, 2.0), Color(0.90, 0.72, 0.52))
 	_add_prop_box(Vector3(4.2, -1.2, -9.2), Vector3(4.8, 4.2, 2.0), Color(0.72, 0.80, 0.86))
+	_add_prop_box(Vector3(-11.5, -1.4, -12.5), Vector3(6.2, 4.8, 2.2), Color(0.84, 0.64, 0.54))
+	_add_prop_box(Vector3(0.2, -1.8, -13.5), Vector3(7.4, 4.0, 2.2), Color(0.78, 0.72, 0.62))
+	_add_prop_box(Vector3(11.8, -1.0, -12.5), Vector3(6.0, 5.4, 2.2), Color(0.88, 0.76, 0.56))
+	# Neem tree canopies peeking behind terrace walls
+	for tx in [-6.8, 6.6]:
+		var trunk := CylinderMesh.new()
+		trunk.top_radius = 0.16
+		trunk.bottom_radius = 0.24
+		trunk.height = 2.6
+		var trn := MeshInstance3D.new()
+		trn.mesh = trunk
+		trn.position = Vector3(tx, -0.6, -7.8)
+		trn.material_override = MeshFactory.get_mat(Color(0.42, 0.28, 0.18), 0.9, 0.0)
+		diorama_props.add_child(trn)
+		for l_off in [Vector3(0.0, 1.0, 0.0), Vector3(-0.6, 0.6, 0.1), Vector3(0.6, 0.65, -0.1)]:
+			var leaf := SphereMesh.new()
+			leaf.radius = 0.92
+			leaf.height = 1.55
+			var lfn := MeshInstance3D.new()
+			lfn.mesh = leaf
+			lfn.position = Vector3(tx, -0.2, -7.8) + l_off
+			lfn.material_override = MeshFactory.get_mat(Color(0.20, 0.54, 0.28), 0.85, 0.0)
+			diorama_props.add_child(lfn)
 	# Blue layered Sintex overhead water tank + black lid + pipe
 	var tank := CylinderMesh.new()
 	tank.top_radius = 0.85
@@ -166,10 +199,11 @@ func _spawn_rooftop_props() -> void:
 	tln.material_override = MeshFactory.get_mat(Color(0.12, 0.14, 0.18), 0.5, 0.1)
 	diorama_props.add_child(tln)
 	_add_prop_box(Vector3(-8.4, 3.8, -5.0), Vector3(1.4, 0.12, 0.12), Color(0.86, 0.88, 0.90))
-	# Terrace clothes/bunting garland
+	# Terrace clothes/bunting garland with connecting cord
+	_add_prop_box(Vector3(0.0, 6.18, -6.22), Vector3(13.2, 0.04, 0.04), Color(0.28, 0.20, 0.14))
 	for b_i in range(-6, 7):
 		var col := Color(0.98, 0.58, 0.12) if abs(b_i) % 2 == 0 else Color(0.98, 0.82, 0.16)
-		_add_prop_box(Vector3(b_i * 0.95, 6.2 - abs(b_i) * 0.05, -6.2), Vector3(0.42, 0.42, 0.08), col, 45.0)
+		_add_prop_box(Vector3(b_i * 0.95, 6.08 - abs(b_i) * 0.03, -6.2), Vector3(0.38, 0.38, 0.08), col, 45.0)
 	# Earthen matka water pots on the right terrace ledge
 	for m_i in range(2):
 		var pot := SphereMesh.new()

@@ -56,11 +56,14 @@ static func build_theme(ui_scale: float = 1.0) -> Theme:
 	var base_font := int(round(20.0 * clampf(ui_scale, 0.85, 1.35)))
 	th.default_font_size = base_font
 
-	var btn_normal := _flat_box(COL_CARD, COL_SAFFRON, 1, 12, 14, 8, 3)
-	var btn_hover := _flat_box(Color(0.24, 0.31, 0.50, 1.0), COL_MANGO, 2, 12, 14, 8, 4)
-	var btn_pressed := _flat_box(COL_TERRACOTTA, COL_CREAM, 2, 12, 14, 8, 1)
-	var btn_focus := _flat_box(Color(0.24, 0.31, 0.50, 1.0), COL_CREAM, 3, 12, 14, 8, 4)
-	var btn_disabled := _flat_box(Color(0.14, 0.16, 0.22, 0.7), Color(0.3, 0.34, 0.4), 1, 12, 14, 8, 0)
+	var btn_normal := _flat_box(Color(0.18, 0.24, 0.40, 0.98), COL_SAFFRON, 2, 14, 16, 10, 5)
+	btn_normal.border_width_bottom = 4
+	var btn_hover := _flat_box(Color(0.24, 0.32, 0.52, 1.0), COL_MANGO, 2, 14, 16, 10, 6)
+	btn_hover.border_width_bottom = 4
+	var btn_pressed := _flat_box(COL_TERRACOTTA, COL_CREAM, 2, 14, 16, 10, 1)
+	var btn_focus := _flat_box(Color(0.24, 0.32, 0.52, 1.0), COL_CREAM, 3, 14, 16, 10, 6)
+	btn_focus.border_width_bottom = 4
+	var btn_disabled := _flat_box(Color(0.14, 0.16, 0.22, 0.7), Color(0.3, 0.34, 0.4), 1, 14, 16, 10, 0)
 
 	th.set_stylebox("normal", "Button", btn_normal)
 	th.set_stylebox("hover", "Button", btn_hover)
@@ -72,7 +75,7 @@ static func build_theme(ui_scale: float = 1.0) -> Theme:
 	th.set_color("font_focus_color", "Button", COL_MANGO)
 	th.set_color("font_disabled_color", "Button", Color(0.55, 0.58, 0.64))
 
-	var panel_box := _flat_box(Color(0.12, 0.15, 0.26, 0.88), Color(0.96, 0.68, 0.24, 0.55), 2, 16, 18, 14, 8)
+	var panel_box := _flat_box(Color(0.10, 0.13, 0.23, 0.90), Color(0.96, 0.68, 0.24, 0.65), 2, 18, 20, 16, 12)
 	th.set_stylebox("panel", "PanelContainer", panel_box)
 	th.set_stylebox("panel", "Panel", panel_box)
 

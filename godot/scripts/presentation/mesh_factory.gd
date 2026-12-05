@@ -2,6 +2,77 @@ class_name MeshFactory
 extends RefCounted
 
 static var _mat_cache: Dictionary = {}
+static var _tex_cache: Dictionary = {}
+
+
+static func _get_proc_tex(kind: String) -> Texture2D:
+	if _tex_cache.has(kind):
+		return _tex_cache[kind]
+	var size := 128
+	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	var noise := FastNoiseLite.new()
+	noise.seed = 42 + kind.hash()
+	match kind:
+		"terracotta":
+			noise.frequency = 0.08
+			for y in range(size):
+				var row := y / 32
+				var offset := (row % 2) * 32
+				var is_mortar_y := (y % 32) < 2
+				for x in range(size):
+					var is_mortar_x := ((x + offset) % 64) < 2
+					var n := noise.get_noise_2d(float(x), float(y)) * 0.08
+					if is_mortar_y or is_mortar_x:
+						img.set_pixel(x, y, Color(0.76 + n, 0.68 + n, 0.60 + n, 1.0))
+					else:
+						var brick_tint := float(((x + offset) / 64 + row * 3) % 3) * 0.03 - 0.03
+						img.set_pixel(x, y, Color(clampf(0.92 + n + brick_tint, 0.0, 1.0), clampf(0.86 + n + brick_tint, 0.0, 1.0), clampf(0.82 + n, 0.0, 1.0), 1.0))
+		"stone":
+			noise.frequency = 0.06
+			for y in range(size):
+				var row := y / 42
+				var offset := (row % 2) * 28
+				var is_seam_y := (y % 42) < 2
+				for x in range(size):
+					var is_seam_x := ((x + offset) % 64) < 2
+					var n := noise.get_noise_2d(float(x), float(y)) * 0.10
+					if is_seam_y or is_seam_x:
+						img.set_pixel(x, y, Color(0.68 + n, 0.66 + n, 0.62 + n, 1.0))
+					else:
+						img.set_pixel(x, y, Color(clampf(0.94 + n, 0.0, 1.0), clampf(0.92 + n, 0.0, 1.0), clampf(0.88 + n, 0.0, 1.0), 1.0))
+		"wood":
+			noise.frequency = 0.14
+			for y in range(size):
+				for x in range(size):
+					var grain := sin(float(y) * 0.45 + noise.get_noise_2d(float(x) * 0.35, float(y) * 1.4) * 5.0) * 0.08
+					var v := clampf(0.92 + grain, 0.70, 1.0)
+					img.set_pixel(x, y, Color(v, v * 0.96, v * 0.90, 1.0))
+		_:
+			noise.frequency = 0.09
+			for y in range(size):
+				for x in range(size):
+					var n := noise.get_noise_2d(float(x), float(y)) * 0.09
+					img.set_pixel(x, y, Color(clampf(0.92 + n, 0.0, 1.0), clampf(0.92 + n, 0.0, 1.0), clampf(0.92 + n, 0.0, 1.0), 1.0))
+	img.generate_mipmaps()
+	var tex := ImageTexture.create_from_image(img)
+	_tex_cache[kind] = tex
+	return tex
+
+
+static func get_terrain_mat(kind: String, color: Color) -> StandardMaterial3D:
+	var tex_kind := "wood" if kind == "wood" else ("stone" if kind == "stone" else "terracotta")
+	var key := "terrain_%s_%s" % [tex_kind, color.to_html()]
+	if _mat_cache.has(key):
+		return _mat_cache[key]
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.albedo_texture = _get_proc_tex(tex_kind)
+	mat.uv1_triplanar = true
+	mat.uv1_scale = Vector3(0.45, 0.45, 0.45)
+	mat.roughness = 0.82 if tex_kind != "wood" else 0.72
+	mat.metallic = 0.02
+	_mat_cache[key] = mat
+	return mat
 
 
 static func get_mat(color: Color, roughness: float = 0.65, metallic: float = 0.05, alpha: float = 1.0, emission_strength: float = 0.0) -> StandardMaterial3D:
@@ -69,7 +140,7 @@ static func build_component_visual(comp_type: String) -> Node3D:
 			box.size = Vector3(sx, sy, sz_depth)
 			var plank := MeshInstance3D.new()
 			plank.mesh = box
-			plank.material_override = get_mat(c1, 0.78, 0.0)
+			plank.material_override = get_terrain_mat("wood", c1)
 			root.add_child(plank)
 			for x_off in [-sx * 0.4, sx * 0.4]:
 				var trim := BoxMesh.new()
